@@ -1,0 +1,390 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import { cases } from '../../data/cases';
+import { profile } from '../../data/profile';
+import { extractTitle, extractToc, renderWriteup } from '../../utils/markdown';
+import { withBase } from '../../utils/url';
+
+export function getStaticPaths() {
+  const rootDir = path.resolve(process.cwd(), 'public/writeups');
+  const mdFiles: string[] = [];
+
+  function walk(dir: string) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) mdFiles.push(full);
+    }
+  }
+  walk(rootDir);
+
+  return mdFiles.map((fullPath) => {
+    const relPath = path.relative(rootDir, fullPath).split(path.sep).join('/');
+    const slug = relPath.replace(/\.md$/i, '');
+    const rawMd = fs.readFileSync(fullPath, 'utf-8');
+    const fileSizeBytes = fs.statSync(fullPath).size;
+    return {
+      params: { slug },
+      props: { slug, relPath, rawMd, fileSizeBytes },
+    };
+  });
+}
+
+interface Props {
+  slug: string;
+  relPath: string;
+  rawMd: string;
+  fileSizeBytes: number;
+}
+
+const { slug, relPath, rawMd, fileSizeBytes } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const parentCase = cases.find((c) =>
+  c.links.some(
+    (l) =>
+      l.url &&
+      (l.url.includes(`docs/${slug}/`) || l.url.endsWith(`writeups/${relPath}`)),
+  ),
+);
+
+const docTitle = extractTitle(rawMd) || slug.split('/').pop()?.replace(/[_-]+/g, ' ') || 'Technical Report';
+const toc = extractToc(rawMd);
+const bodyHtml = renderWriteup(rawMd, base);
+const sizeKb = Math.max(1, Math.round(fileSizeBytes / 1024));
+const words = rawMd.trim().split(/\s+/).length;
+const readMins = Math.max(1, Math.round(words / 220));
+const rawUrl = `${base}writeups/${relPath}`;
+const githubUrl = `https://github.com/h4dh3s/porto-BT/blob/main/public/writeups/${relPath}`;
+const pageTitle = `${docTitle} — ${profile.fullName} (${profile.name})`;
+const description = parentCase
+  ? parentCase.summary.slice(0, 155)
+  : `Technical writeup and documentation (${sizeKb} KB) by ${profile.fullName} (${profile.name}).`;
+---
+
+<Base title={pageTitle} description={description} ogImage={`${base}og-image.png`}>
+  <article class="container doc-page">
+    <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+      {parentCase ? (
+        <>
+          <a href={`${base}cases/${parentCase.id}/`} class="kicker">← Back to {parentCase.codename}</a>
+          <span class="kicker" aria-hidden="true">/</span>
+          <a href={`${base}cases/`} class="kicker">Case Archive</a>
+        </>
+      ) : (
+        <a href={`${base}cases/`} class="kicker">← Back to Case Archive</a>
+      )}
+    </nav>
+
+    <header class="doc-header">
+      <p class="meta-label">
+        TECHNICAL DOCUMENT · {parentCase ? parentCase.sourceLabel.toUpperCase() : 'ARCHIVE'} · {sizeKb} KB · ~{readMins} MIN READ
+      </p>
+      <h1 class="doc-title">{docTitle}</h1>
+      {parentCase && <p class="lede">{parentCase.summary}</p>}
+
+      {parentCase?.spoilerFree && (
+        <aside class="spoiler-banner" role="note">
+          <strong>Spoiler-Free Methodology Summary (HTB Sherlock Policy)</strong>
+          <span>
+            Exact task answers, challenge flags, credentials, and identifying lab answers are intentionally withheld to preserve the learning experience for other practitioners.
+          </span>
+        </aside>
+      )}
+
+      <div class="doc-actions">
+        {parentCase && (
+          <a class="btn btn--primary" href={`${base}cases/${parentCase.id}/`}>← Case Summary</a>
+        )}
+        <a class="btn" href={rawUrl} download>Download Raw .md ({sizeKb} KB) ↓</a>
+        <a class="btn" href={githubUrl} target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </header>
+
+    {toc.length >= 3 && (
+      <details class="doc-toc" open>
+        <summary class="doc-toc__summary">
+          <span>Table of Contents ({toc.length} sections)</span>
+          <span class="meta-label" style="margin:0">Jump to section</span>
+        </summary>
+        <nav aria-label="Table of contents">
+          <ol class="doc-toc__list">
+            {toc.map((item) => (
+              <li class={item.level === 3 ? 'is-sub' : undefined}>
+                <a href={`#${item.id}`}>{item.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    )}
+
+    <section class="doc-body">
+      <div class="doc-content" set:html={bodyHtml}></div>
+    </section>
+
+    <footer class="doc-footer">
+      <div class="doc-footer__links">
+        {parentCase && (
+          <a href={`${base}cases/${parentCase.id}/`}>← Back to {parentCase.codename}</a>
+        )}
+        <a href={`${base}cases/`}>Browse Case Archive →</a>
+        <a href={rawUrl} download>Download Raw .md ↓</a>
+      </div>
+    </footer>
+  </article>
+
+  <style>
+    .doc-page {
+      padding-block: clamp(24px, 5vw, 48px) 72px;
+      max-width: 980px;
+    }
+
+    .doc-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .doc-breadcrumb .kicker { margin-bottom: 0; }
+
+    .doc-header {
+      border: 1px solid var(--rule);
+      border-top: 3px double var(--rule);
+      border-radius: 14px;
+      padding: clamp(18px, 3vw, 28px);
+      background: var(--bg);
+      background-image: radial-gradient(var(--paper-rule) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .doc-title {
+      font-size: clamp(24px, 4.8vw, 38px);
+      line-height: 1.1;
+      margin-top: 6px;
+      overflow-wrap: break-word;
+    }
+
+    .spoiler-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      background: var(--accent-tint);
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .spoiler-banner strong {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .doc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .doc-toc {
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 12px 18px;
+    }
+
+    .doc-toc__summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      list-style: none;
+    }
+    .doc-toc__summary::-webkit-details-marker { display: none; }
+    .doc-toc__summary::before { content: '▸ '; }
+    .doc-toc[open] .doc-toc__summary::before { content: '▾ '; }
+
+    .doc-toc__list {
+      margin: 14px 0 4px;
+      padding-left: 34px;
+      display: grid;
+      gap: 5px;
+      max-height: 280px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .doc-toc__list li.is-sub {
+      margin-left: 14px;
+      list-style-type: circle;
+      color: var(--muted);
+    }
+    .doc-toc__list a {
+      color: var(--ink-soft);
+    }
+    .doc-toc__list a:hover {
+      color: var(--accent);
+    }
+
+    .doc-body {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: clamp(18px, 3.5vw, 32px);
+    }
+
+    .doc-content {
+      font-size: clamp(15px, 2vw, 16.5px);
+      line-height: 1.68;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+
+    .doc-content :global(h2),
+    .doc-content :global(h3),
+    .doc-content :global(h4) {
+      scroll-margin-top: 96px;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+    .doc-content :global(h2:first-child),
+    .doc-content :global(h3:first-child) {
+      margin-top: 0;
+    }
+    .doc-content :global(h2) {
+      font-size: clamp(22px, 3.4vw, 28px);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .doc-content :global(h3) {
+      font-size: clamp(19px, 2.8vw, 23px);
+    }
+    .doc-content :global(h4) {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      text-shadow: none;
+    }
+
+    .doc-content :global(p) {
+      margin-bottom: 14px;
+      color: var(--ink-soft);
+    }
+    .doc-content :global(strong) {
+      color: var(--ink);
+    }
+    .doc-content :global(ul),
+    .doc-content :global(ol) {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+      display: grid;
+      gap: 6px;
+      color: var(--ink-soft);
+    }
+    .doc-content :global(blockquote) {
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-tint);
+      border-radius: 0 8px 8px 0;
+    }
+    .doc-content :global(blockquote p) {
+      margin: 0;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .doc-content :global(code) {
+      font-size: 0.86em;
+      background: var(--bg);
+      border: 1px solid var(--rule-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .doc-content :global(pre.ioc-block) {
+      margin: 14px 0 18px;
+      background: var(--code-bg);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.55;
+      max-width: 100%;
+    }
+    .doc-content :global(pre.ioc-block code) {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--code-ink);
+      white-space: pre;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    .doc-content :global(.table-wrap) {
+      margin: 14px 0 18px;
+    }
+    .doc-content :global(.report-table) {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .doc-content :global(.report-table th),
+    .doc-content :global(.report-table td) {
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid var(--rule-soft);
+      vertical-align: top;
+      color: var(--ink-soft);
+    }
+    .doc-content :global(.report-table th) {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      background: var(--bg);
+    }
+    .doc-content :global(.doc-hr) {
+      border: none;
+      border-top: 1px dashed var(--rule-soft);
+      margin: 22px 0;
+    }
+
+    .doc-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--rule-soft);
+    }
+    .doc-footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    @media (max-width: 520px) {
+      .doc-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</Base>

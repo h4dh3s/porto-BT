@@ -1,0 +1,108 @@
+---
+import { cases, listedCases } from '../data/cases';
+import { certifications } from '../data/certifications';
+
+const uniqueTechniques = new Set(cases.flatMap((c) => c.techniques.map((t) => t.attackId)));
+const publishedArtifacts = cases.filter((c) => c.links.some((l) => l.url)).length;
+const heldCerts = certifications.filter((c) => c.status === 'held').length;
+
+const stats = [
+  { value: listedCases.length, suffix: '', label: 'Cataloged case reports' },
+  { value: uniqueTechniques.size, suffix: '+', label: 'ATT&CK & CWE techniques mapped' },
+  { value: publishedArtifacts, suffix: '', label: 'Reports with public artifacts' },
+  { value: heldCerts, suffix: '', label: 'Certifications held' },
+];
+---
+
+<section class="stats section" aria-label="Portfolio metrics">
+  <div class="container stats__grid reveal">
+    {stats.map((s) => (
+      <div class="stats__item">
+        <span class="stats__value" data-count={s.value} data-suffix={s.suffix}>
+          {s.value}{s.suffix}
+        </span>
+        <span class="stats__label">{s.label}</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .stats {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .stats__item {
+    display: grid;
+    gap: 6px;
+    padding-inline: 20px;
+    border-left: 1px solid var(--line);
+    min-width: 0;
+  }
+
+  @media (max-width: 760px) {
+    .stats__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .stats__item {
+      padding-inline: 12px;
+    }
+  }
+
+  .stats__value {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4.5vw, 52px);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats__label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  function animate(el: HTMLElement) {
+    const target = Number(el.dataset.count ?? 0);
+    const suffix = el.dataset.suffix ?? '';
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || target <= 0) {
+      el.textContent = `${target}${suffix}`;
+      return;
+    }
+    const dur = 650;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = `${target}${suffix}`;
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const statsEl = document.querySelector('.stats');
+  if (statsEl && 'IntersectionObserver' in window) {
+    let done = false;
+    const io = new IntersectionObserver((entries) => {
+      if (!done && entries.some((e) => e.isIntersecting)) {
+        done = true;
+        document.querySelectorAll<HTMLElement>('.stats__value').forEach(animate);
+        io.disconnect();
+      }
+    }, { threshold: 0.1 });
+    io.observe(statsEl);
+  }
+</script>

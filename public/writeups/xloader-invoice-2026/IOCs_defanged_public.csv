@@ -1,0 +1,166 @@
+category,value,stage_or_context,confidence,recommended_action
+sha256,786c2c28222798a8ef1bf5a4b8461a0839d0e67d1b04dfa8455a1089c2eff82f,Email Archive (FW KONFIRMASI TRANSFER sisa FAKTUR.zip),High,BLOCK_HASH
+sha256,c0f0a1f3fff39689c1372c536b61aa83ebceebaf7d606400cf7c56f11aaf224e,Forwarded Email (FW KONFIRMASI TRANSFER sisa FAKTUR.msg),High,BLOCK_HASH
+sha256,9b8a5cc125423cc51475cccba36b1ce0c4d10a310ccd53cbc876821801f15bb7,RAR5 Attachment (70 % Balance Payment.rar),High,BLOCK_HASH
+sha256,05eb597386b89a988ae483186e260daad23f0214a2d7e19d690177cf4bf80ed3,Stage 1 VBScript Stager (70 % Balance Payment.vbe),High,BLOCK_HASH
+sha256,037fcdc29cb1fa9ebfcaf41c1f1b7c42ef53028e1c0e08a1fc111a64f3e36436,Stage 2 PowerShell Loader raw HTTP body (secured_stuub.ps1 with BOM),High,BLOCK_HASH
+sha256,e738ec59d12caebeaae8cc1a52238f27d9b383db65ad82a7eaf86b496866a4d5,Stage 2 PowerShell Loader dropped by cscript (C:\Temp\YYBSMUFO.ps1),High,BLOCK_HASH
+sha256,4524aaa4810d230c4b0022852591f515c07dfb971782cdf0b30fab06f1e2ec7a,Stage 2 Decrypted PowerShell Layer (AES-256-CBC + GZip),High,BLOCK_HASH
+sha256,d38b8138d1a96127770d4d49811664ef3d1916d1277c21c3072f612657797702,Stage 3 .NET Reflective Hollowing Assembly (stage3_injector_DEVVV_WHORE.dll),High,BLOCK_HASH
+sha256,5547fa8c4fc76486cd99a98bd9e33ffedd980c848430c494322e18ad3d6284f1,Stage 3 Shellcode-Wrapped PE Payload (stage3_hollowed_payload.exe),High,BLOCK_HASH
+sha256,99a2c778c9a6486639d0aff1a7d2d494c2b0dc4c7913ebcb7bfea50a2f1d0b09,Stage 4 Persisted Host Copy (Oaxsl4xz.exe / Tgt4h78sx.exe - BIT-FOR-BIT identical to clean Microsoft aspnet_compiler.exe; broken persistence),High,DO_NOT_BLOCK_BENIGN_SIGNED
+url,hxxps://valentimadvocacia[.]com[.]br/wp-admin/css/colors/blue/secured_stuub.ps1,"Stage 2 Payload Delivery URL (WordPress path) (RDAP: registered 2024-03-09, likely compromised legitimate WordPress site)",High,BLOCK_URL_OR_FQDN
+domain,valentimadvocacia[.]com[.]br,"Stage 2 Payload Host Domain (RDAP: registered 2024-03-09, likely compromised legitimate WordPress site)",High,BLOCK_URL_OR_FQDN
+ipv4,192[.]185[.]210[.]145,Stage 2 Payload Host IPv4 (shared web hosting IP - prefer blocking URL/FQDN),High,HUNT_ONLY_PREFER_FQDN_BLOCK
+user_agent,"Mozilla/5.0 (Linux; Android 5.1.1; Nexus 7 Build/LMY47V; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/44.0.2403.117 Safari/537.36",XLoader HTTP C2 User-Agent (PID 7344 openvpn-gui.exe),High,DETECTION_RULE
+url_param,eERVYl7,XLoader Encrypted HTTP GET/POST Parameter (randomized per execution/session; observed B1N in Run 3B - use regex not static param),High,CONTEXT_ONLY_RANDOMIZED
+url_param,cJ5C,XLoader Encrypted HTTP GET Parameter (randomized per execution/session; observed B1N in Run 3B - use regex not static param),High,CONTEXT_ONLY_RANDOMIZED
+url_param,IhjfU,XLoader Encrypted HTTP GET Parameter (randomized per execution/session; observed B1N in Run 3B - use regex not static param),High,CONTEXT_ONLY_RANDOMIZED
+url,hxxp://www[.]thecalmdogguide[.]com/t2rs/,XLoader Primary Configured C2 (Static Config 0x87f0 + Run 1 PCAP 404/405 + Run 3B Offline DNS/HTTP; RDAP registered 2026-10-14 via Cloudflare),High,BLOCK_FQDN_DNS_SWG
+ipv4,172[.]67[.]138[.]130,Resolved IPv4 for Primary REAL C2 www[.]thecalmdogguide[.]com (shared Cloudflare Anycast IP - DO NOT block by IP),High,DO_NOT_BLOCK_SHARED_CDN
+url,hxxp://www[.]zfp31[.]buzz/g8vj/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 27/64 @ 0x3070),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,104[.]21[.]38[.]117,Resolved IPv4 for www[.]zfp31[.]buzz,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]jsxzxw[.]cn/mpf0/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 23/64 @ 0x2ef0),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,154[.]19[.]199[.]90,Resolved IPv4 for www[.]jsxzxw[.]cn,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]royalccb[.]org/22bp/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 8/64 @ 0x2900),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,23[.]153[.]104[.]17,Resolved IPv4 for www[.]royalccb[.]org,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]endure360[.]xyz/0men/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 3/64 @ 0x26f0),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,104[.]21[.]87[.]91,Resolved IPv4 for www[.]endure360[.]xyz,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]nashvilledanse83[.]com/gp2a/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 17/64 @ 0x2c80),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,185[.]176[.]40[.]231,Resolved IPv4 for www[.]nashvilledanse83[.]com,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]reservolt[.]ru/9jql/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 60/64 @ 0x3d40),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,95[.]163[.]244[.]138,Resolved IPv4 for www[.]reservolt[.]ru,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]mt-tohoku[.]net/nmq5/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 22/64 @ 0x2e90),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,172[.]67[.]193[.]104,Resolved IPv4 for www[.]mt-tohoku[.]net,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]lr33[.]cc/g60u/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 41/64 @ 0x35d0),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,162[.]211[.]180[.]39,Resolved IPv4 for www[.]lr33[.]cc,High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,18[.]162[.]47[.]41,Resolved IPv4 for www[.]lr33[.]cc,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]colnerat[.]top/fwe8/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 20/64 @ 0x2dc0),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,203[.]161[.]63[.]201,Resolved IPv4 for www[.]colnerat[.]top,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]predictionaire[.]com/0tsy/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 61/64 @ 0x3da0),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,15[.]197[.]225[.]128,Resolved IPv4 for www[.]predictionaire[.]com,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]civicfindings[.]com/wnq5/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 42/64 @ 0x3620),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,172[.]67[.]203[.]192,Resolved IPv4 for www[.]civicfindings[.]com,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]dreamrequest[.]com/sh25/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 47/64 @ 0x3830),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,52[.]22[.]175[.]219,Resolved IPv4 for www[.]dreamrequest[.]com,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]acaipoint[.]eu/41g1/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 9/64 @ 0x2960),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,188[.]165[.]132[.]144,Resolved IPv4 for www[.]acaipoint[.]eu,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]php7[.]in/ttte/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 33/64 @ 0x32d0),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,104[.]21[.]76[.]67,Resolved IPv4 for www[.]php7[.]in,High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,172[.]67[.]190[.]240,Resolved IPv4 for www[.]php7[.]in,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]mementocheese[.]com/en2a/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 48/64 @ 0x38a0),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,104[.]219[.]250[.]36,Resolved IPv4 for www[.]mementocheese[.]com,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]wowfoundry[.]com/wi01/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 62/64 @ 0x3e10),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,172[.]67[.]133[.]45,Resolved IPv4 for www[.]wowfoundry[.]com,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]yomedia[.]in/2jzo/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 44/64 @ 0x3700),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,172[.]67[.]148[.]133,Resolved IPv4 for www[.]yomedia[.]in,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]pfalzpelletgmbh[.]de/4ko6/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 7/64 @ 0x2890),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,34[.]163[.]168[.]175,Resolved IPv4 for www[.]pfalzpelletgmbh[.]de,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]zqcpjcjsq9[.]com[.]cn/kydz/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 6/64 @ 0x2820),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,156[.]250[.]199[.]147,Resolved IPv4 for www[.]zqcpjcjsq9[.]com[.]cn,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]falcointrading[.]com/or67/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 36/64 @ 0x33f0),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,136[.]143[.]189[.]12,Resolved IPv4 for www[.]falcointrading[.]com,High,HUNT_ONLY_DO_NOT_BLOCK
+url,hxxp://www[.]kycpremium[.]com/8aql/,XLoader Decoy Domain Endpoint (PCAP Observed + Static Config Index 2/64 @ 0x2690),High,HUNT_ONLY_DO_NOT_BLOCK
+ipv4,85[.]159[.]66[.]93,Resolved IPv4 for www[.]kycpremium[.]com,High,HUNT_ONLY_DO_NOT_BLOCK
+registry,HKCU\Software\Microsoft\Windows\CurrentVersion\Run\ETJHY,Persistence value pointing to C:\Program Files (x86)\Action!\Oaxsl4xz.exe,High,HUNT_AND_REMEDIATE
+filepath,C:\Program Files (x86)\Action!\Oaxsl4xz.exe,Persisted signed copy of aspnet_compiler.exe,High,HUNT_AND_REMEDIATE
+filepath,C:\Temp\YYBSMUFO.ps1,Stage 2 PowerShell script dropped by cscript.exe (<8_UPPERCASE>.ps1 pattern),High,HUNT_AND_REMEDIATE
+filepath,C:\Users\[SANDBOX_USER]\AppData\Local\Temp\15416Fr44,Temporary SQLite copy created by injected newdev.exe during browser DB access,High,HUNT_AND_REMEDIATE
+process_injection,C:\Windows\Microsoft.NET\Framework\v4.0.30319\aspnet_compiler.exe,Hollowed Stage 3 host process spawned every 5s,High,HUNT_ONLY
+process_injection,C:\Windows\SysWOW64\newdev.exe,Injected Stage 4 worker accessing Chrome/Edge Login Data & vaultcli.dll,High,HUNT_ONLY
+process_injection,openvpn-gui.exe (injected),Injected Stage 4 network worker generating XLoader HTTP traffic,High,HUNT_ONLY
+domain,www[.]thecalmdogguide[.]com,XLoader Primary Configured C2 (Static Config 0x87f0 + Run 1 PCAP 404/405 + Run 3B Offline DNS/HTTP; RDAP registered 2026-10-14 via Cloudflare),High,BLOCK_FQDN_DNS_SWG
+ipv4,104[.]21[.]70[.]183,Resolved IPv4 for Primary REAL C2 www[.]thecalmdogguide[.]com (PCAP DNS) (shared Cloudflare Anycast IP - DO NOT block by IP),High,DO_NOT_BLOCK_SHARED_CDN
+domain,www[.]balticflows[.]eu,XLoader Decoy Domain (Static Config Index 1/64 @ 0x2630 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]kycpremium[.]com,XLoader Decoy Domain (PCAP Observed (/8aql/) + Static Config Index 2/64 @ 0x2690),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]endure360[.]xyz,XLoader Decoy Domain (PCAP Observed (/0men/) + Static Config Index 3/64 @ 0x26f0) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]kddplatform[.]com,XLoader Decoy Domain (Static Config Index 4/64 @ 0x2750 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]prostookredycie[.]pl,XLoader Decoy Domain (Static Config Index 5/64 @ 0x27b0 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]zqcpjcjsq9[.]com[.]cn,XLoader Decoy Domain (PCAP Observed (/kydz/) + Static Config Index 6/64 @ 0x2820),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]pfalzpelletgmbh[.]de,XLoader Decoy Domain (PCAP Observed (/4ko6/) + Static Config Index 7/64 @ 0x2890),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]royalccb[.]org,XLoader Decoy Domain (PCAP Observed (/22bp/) + Static Config Index 8/64 @ 0x2900) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]acaipoint[.]eu,XLoader Decoy Domain (PCAP Observed (/41g1/) + Static Config Index 9/64 @ 0x2960) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]findhammercoaching[.]com,XLoader Decoy Domain (Static Config Index 10/64 @ 0x29c0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]poketshift[.]online,XLoader Decoy Domain (Static Config Index 11/64 @ 0x2a30 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]verdile[.]fr,XLoader Decoy Domain (Static Config Index 12/64 @ 0x2aa0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]julis-inselreiten[.]com,XLoader Decoy Domain (Static Config Index 13/64 @ 0x2b00 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]cafepress[.]com,XLoader Decoy Domain (Static Config Index 14/64 @ 0x2b70 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]larepublica[.]pe,XLoader Decoy Domain (Static Config Index 15/64 @ 0x2bd0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]73e2[.]cc,XLoader Decoy Domain (Static Config Index 16/64 @ 0x2c30 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]nashvilledanse83[.]com,XLoader Decoy Domain (PCAP Observed (/gp2a/) + Static Config Index 17/64 @ 0x2c80) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]houseemaj[.]com,XLoader Decoy Domain (Static Config Index 18/64 @ 0x2cf0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]49050217492824[.]com,XLoader Decoy Domain (Static Config Index 19/64 @ 0x2d50 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]colnerat[.]top,XLoader Decoy Domain (PCAP Observed (/fwe8/) + Static Config Index 20/64 @ 0x2dc0) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]gopalswadsadan[.]com,XLoader Decoy Domain (Static Config Index 21/64 @ 0x2e20 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]mt-tohoku[.]net,XLoader Decoy Domain (PCAP Observed (/nmq5/) + Static Config Index 22/64 @ 0x2e90) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]jsxzxw[.]cn,XLoader Decoy Domain (PCAP Observed (/mpf0/) + Static Config Index 23/64 @ 0x2ef0) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]shorteso[.]com,XLoader Decoy Domain (Static Config Index 24/64 @ 0x2f40 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]fehogr[.]garden,XLoader Decoy Domain (Static Config Index 25/64 @ 0x2fa0 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]localtradesgrowth[.]com,XLoader Decoy Domain (Static Config Index 26/64 @ 0x3000 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]zfp31[.]buzz,XLoader Decoy Domain (PCAP Observed (/g8vj/) + Static Config Index 27/64 @ 0x3070) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]ded-vpn[.]biz,XLoader Decoy Domain (Static Config Index 28/64 @ 0x30d0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]iwantogelpelangi[.]com,XLoader Decoy Domain (Static Config Index 29/64 @ 0x3130 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]ksufd[.]cn,XLoader Decoy Domain (Static Config Index 30/64 @ 0x31a0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]buncistoto-168[.]lol,XLoader Decoy Domain (Static Config Index 31/64 @ 0x31f0 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]risenskateboards[.]com,XLoader Decoy Domain (Static Config Index 32/64 @ 0x3260 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]php7[.]in,XLoader Decoy Domain (PCAP Observed (/ttte/) + Static Config Index 33/64 @ 0x32d0) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]daxue699[.]cc,XLoader Decoy Domain (Static Config Index 34/64 @ 0x3320 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]boronchaplet[.]shop,XLoader Decoy Domain (Static Config Index 35/64 @ 0x3380 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]falcointrading[.]com,XLoader Decoy Domain (PCAP Observed (/or67/) + Static Config Index 36/64 @ 0x33f0),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]asv-global[.]ru,XLoader Decoy Domain (Static Config Index 37/64 @ 0x3460 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]78882[.]my,XLoader Decoy Domain (Static Config Index 38/64 @ 0x34c0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]gustarelli[.]com,XLoader Decoy Domain (Static Config Index 39/64 @ 0x3510 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)) URI=/t8wi/,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]bestbuy[.]ca,XLoader Decoy Domain (Static Config Index 40/64 @ 0x3570 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]lr33[.]cc,XLoader Decoy Domain (PCAP Observed (/g60u/) + Static Config Index 41/64 @ 0x35d0) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]civicfindings[.]com,XLoader Decoy Domain (PCAP Observed (/wnq5/) + Static Config Index 42/64 @ 0x3620) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]megawatt-power[.]online,XLoader Decoy Domain (Static Config Index 43/64 @ 0x3690 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]yomedia[.]in,XLoader Decoy Domain (PCAP Observed (/2jzo/) + Static Config Index 44/64 @ 0x3700),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]touriwant[.]com,XLoader Decoy Domain (Static Config Index 45/64 @ 0x3760 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]chargedengineering[.]com,XLoader Decoy Domain (Static Config Index 46/64 @ 0x37c0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]dreamrequest[.]com,XLoader Decoy Domain (PCAP Observed (/sh25/) + Static Config Index 47/64 @ 0x3830) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]mementocheese[.]com,XLoader Decoy Domain (PCAP Observed (/en2a/) + Static Config Index 48/64 @ 0x38a0) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]4kmao[.]com,XLoader Decoy Domain (Static Config Index 49/64 @ 0x3910 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]agely[.]si,XLoader Decoy Domain (Static Config Index 50/64 @ 0x3960 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]lucascurves[.]co[.]uk,XLoader Decoy Domain (Static Config Index 51/64 @ 0x39b0 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]oubichen[.]com,XLoader Decoy Domain (Static Config Index 52/64 @ 0x3a20 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]goodinsumall[.]com,XLoader Decoy Domain (Static Config Index 53/64 @ 0x3a80 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]xpitang[.]cc,XLoader Decoy Domain (Static Config Index 54/64 @ 0x3af0 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]linfa[.]si,XLoader Decoy Domain (Static Config Index 55/64 @ 0x3b50 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]ishratvahmed[.]cfd,XLoader Decoy Domain (Static Config Index 56/64 @ 0x3ba0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]royalhossain[.]com,XLoader Decoy Domain (Static Config Index 57/64 @ 0x3c10 (Live-verified in Run 3B Sysmon EID 22; uncontacted in Run 1 PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]wdbyyyg[.]net[.]cn,XLoader Decoy Domain (Static Config Index 58/64 @ 0x3c80 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]easyimplant[.]net,XLoader Decoy Domain (Static Config Index 59/64 @ 0x3ce0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]reservolt[.]ru,XLoader Decoy Domain (PCAP Observed (/9jql/) + Static Config Index 60/64 @ 0x3d40) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]predictionaire[.]com,XLoader Decoy Domain (PCAP Observed (/0tsy/) + Static Config Index 61/64 @ 0x3da0) + Run 3B Sysmon EID 22,High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]wowfoundry[.]com,XLoader Decoy Domain (PCAP Observed (/wi01/) + Static Config Index 62/64 @ 0x3e10),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]pc-qichachatool[.]com[.]cn,XLoader Decoy Domain (Static Config Index 63/64 @ 0x3e70 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+domain,www[.]park66corp[.]com,XLoader Decoy Domain (Static Config Index 64/64 @ 0x3ee0 (Uncontacted in 8.5m PCAP)),High,HUNT_ONLY_DO_NOT_BLOCK
+xloader_key,a484128e9635a137d9f41023a427fd0c19783812,XLoader 20-byte k_10f0 extracted from 3080000.shc / 5400000.shc,High,CONTEXT_ONLY_CRYPTO
+xloader_key,945e1cc1a8211a363cc938d7a6e322b190017207,XLoader 20-byte k_11e0 extracted from 3080000.shc / 5400000.shc,High,CONTEXT_ONLY_CRYPTO
+xloader_key,654341e484d6fff712cc7e2ce7bd75d99ea7bb4d,XLoader 20-byte k_1420 extracted from 3080000.shc / 5400000.shc,High,CONTEXT_ONLY_CRYPTO
+xloader_key,5d218e9695102d3826043000e5b4241e38739203,XLoader 20-byte KEY_REAL_C2_L1 extracted from 3080000.shc / 5400000.shc,High,CONTEXT_ONLY_CRYPTO
+xloader_key,5cd4849d823331789267acfe526a17a200d5b75b,XLoader 20-byte KEY_REAL_C2_L2 extracted from 3080000.shc / 5400000.shc,High,CONTEXT_ONLY_CRYPTO
+xloader_key,4c3dec8a20beb58c4414b1e1aaf7042d30601749,XLoader 20-byte KEY_DECOY_L1_BASE extracted from 3080000.shc / 5400000.shc,High,CONTEXT_ONLY_CRYPTO
+xloader_key,9d39eb717e29a3f4319701230d11aa1d7ee11590,XLoader 20-byte KEY_DECOY_L2 extracted from 3080000.shc / 5400000.shc,High,CONTEXT_ONLY_CRYPTO
+xloader_key,cdd34b81106deda16a9ec17a6ab2a62e16e7d5f4,XLoader 20-byte KEY_C2_RESP_MASTER extracted from 3080000.shc / 5400000.shc,High,CONTEXT_ONLY_CRYPTO
+process_target,newdev.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x8860),High,DETECTION_RULE
+process_target,verclsid.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x88b0),High,DETECTION_RULE
+process_target,convert.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x8900),High,DETECTION_RULE
+process_target,NETSTAT.EXE,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x8950),High,DETECTION_RULE
+process_target,dfrgui.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x89a0),High,DETECTION_RULE
+process_target,RmClient.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x89f0),High,DETECTION_RULE
+process_target,pcaui.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x8a40),High,DETECTION_RULE
+process_target,mfpmp.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x8a90),High,DETECTION_RULE
+process_target,RMActivate_isv.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x8ae0),High,DETECTION_RULE
+process_target,PresentationHost.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x8b40),High,DETECTION_RULE
+process_target,chkntfs.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x8ba0),High,DETECTION_RULE
+process_target,wextract.exe,XLoader Hardcoded Process Injection Target (3080000.shc @ 0x8bf0),High,DETECTION_RULE
+url,hxxp://www[.]gustarelli[.]com/t8wi/,XLoader Decoy Domain Endpoint (Run 3B Offline HTTP + Static Config Index 39/64 @ 0x3510),High,HUNT_ONLY_DO_NOT_BLOCK
+url_param,B1N,XLoader HTTP GET parameter observed in Run 3B (proves query parameter name rotates per run),High,CONTEXT_ONLY_RANDOMIZED
+sha256,f4c8435366e540d201342e98e13c71376c39ff06f9503400a3a21aa404fbf4d5,"XLoader unpacked x86 memory core (process_5196/3080000.shc, 278,528 B)",High,HUNT_MEMORY_ONLY
+sha256,e37851ba560bc853484db67abdc876d625d55c7a753f7317452a930ac2bcea91,"XLoader unpacked x64 memory core (process_5196/4e40000.shc, 663,552 B)",High,HUNT_MEMORY_ONLY
+sha256,db20194a8e7b57ddf4dd91682c32924d47b4763529d2f9aede33832fa73136b8,"XLoader shared IPC memory mapping (process_5196/5400000.shc, 43,556,864 B)",High,CONTEXT_ONLY_MEMDUMP
+sha256,686d68cf95760886bca7c0c4af703e10dee6725e36734411ff5df7ff4ef72b10,"pe-sieve carved PE from IPC 285d0000+0x2dde28 (288ade28.exe, 37,954,008 B; 97.3% zero-padded around benign aspnet_compiler.exe)",High,CONTEXT_ONLY_MEMDUMP
+sha256,effaaf132e06b2c59cafed6aec43daa98890b1acede5ecf50acad3cb7ca8ac94,"Remapped clean ntdll.dll inside newdev.exe for hook evasion (process_5196/50b0000.dll, 3,457,024 B)",High,CONTEXT_ONLY_MEMDUMP
+registry,HKCU\Software\Microsoft\Windows\CurrentVersion\Run\N0MXCDL,Run 3B natural XLoader persistence Run key pointing to Tgt4h78sx.exe (non-functional broken persistence),High,HUNT_AND_REMEDIATE
+filepath,C:\Program Files (x86)\Action!\Tgt4h78sx.exe,Run 3B natural XLoader persistence target (bit-for-bit clean aspnet_compiler.exe; exited in 698 ms post-reboot),High,HUNT_AND_REMEDIATE

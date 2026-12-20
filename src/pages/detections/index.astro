@@ -1,0 +1,501 @@
+---
+import Base from '../../layouts/Base.astro';
+import { detectionRules, huntPlaybooks } from '../../data/detections';
+import { profile } from '../../data/profile';
+import { withBase } from '../../utils/url';
+
+const base = import.meta.env.BASE_URL;
+const sigmaCount = detectionRules.filter((r) => r.kind === 'sigma').length;
+const yaraCount = detectionRules.filter((r) => r.kind === 'yara').length;
+const validatedCount = detectionRules.filter((r) => r.status === 'validated').length;
+const experimentalCount = detectionRules.filter((r) => r.status === 'experimental').length;
+---
+
+<Base
+  title={`Detection Engineering & Threat Hunting (${detectionRules.length} Rules · ${huntPlaybooks.length} Hunts) — ${profile.name}`}
+  description="Production-style Sigma v2 rules, YARA 4.x signatures, and KQL/Splunk SPL threat hunting playbooks mapped to MITRE ATT&CK with false-positive tuning guidance."
+>
+  <section class="container det-page">
+    <a href={base} class="kicker" style="display:inline-block;margin-bottom:16px">← Back to Portfolio</a>
+
+    <header class="det-hero">
+      <p class="kicker">Detection Engineering &amp; Threat Hunting · {sigmaCount} Sigma · {yaraCount} YARA · {huntPlaybooks.length} Hunts</p>
+      <h1>Detection Rules &amp; Threat Hunting Playbooks</h1>
+      <p class="lede">
+        Every detection maps to high-signal telemetry, MITRE ATT&amp;CK tactics, and explicit
+        false-positive tuning notes. Status is labeled honestly: <strong>Validated</strong> rules
+        were tested against lab EVTX and goodware corpora; <strong>Experimental</strong> rules are
+        spoiler-free behavioral blueprints ready for SIEM/Atomic Red Team validation.
+      </p>
+      <div class="det-hero__jump">
+        <a class="btn btn--primary" href="#rules">Detection Rules ({detectionRules.length})</a>
+        <a class="btn" href="#hunts">Threat Hunting Playbooks ({huntPlaybooks.length})</a>
+        <a class="btn" href={`${base}cases/`}>Case Archive →</a>
+      </div>
+    </header>
+
+    <!-- Section 1: Sigma & YARA Rules -->
+    <section class="section" id="rules">
+      <header class="section-head">
+        <p class="kicker">Detection-as-Code · Sigma v2 &amp; YARA 4.x</p>
+        <h2>Sigma &amp; YARA Rule Catalog</h2>
+      </header>
+
+      <div class="det-filters" role="tablist" aria-label="Filter detection rules">
+        <button type="button" class="filter-btn is-active" data-det-filter="all" aria-pressed="true">
+          All Rules ({detectionRules.length})
+        </button>
+        <button type="button" class="filter-btn" data-det-filter="sigma" aria-pressed="false">
+          Sigma YAML ({sigmaCount})
+        </button>
+        <button type="button" class="filter-btn" data-det-filter="yara" aria-pressed="false">
+          YARA ({yaraCount})
+        </button>
+        <button type="button" class="filter-btn" data-det-filter="validated" aria-pressed="false">
+          Validated ({validatedCount})
+        </button>
+        <button type="button" class="filter-btn" data-det-filter="experimental" aria-pressed="false">
+          Experimental ({experimentalCount})
+        </button>
+      </div>
+
+      <div class="rules-grid" id="rulesGrid">
+        {detectionRules.map((r) => (
+          <article
+            class="rule-card"
+            id={r.id}
+            data-kind={r.kind}
+            data-status={r.status}
+          >
+            <div class="rule-card__badges">
+              <div class="rule-card__left-badges">
+                <span class={`pill ${r.kind === 'yara' ? 'pill--yara' : 'pill--sigma'}`}>
+                  {r.kind.toUpperCase()}
+                </span>
+                <span class={`pill ${r.status === 'validated' ? 'pill--validated' : 'pill--exp'}`}>
+                  {r.status}
+                </span>
+                <span class="pill">{r.severity}</span>
+                {r.spoilerFree && <span class="pill">Spoiler-Free TTP</span>}
+              </div>
+              <span class="meta-label rule-card__plat">{r.platform}</span>
+            </div>
+
+            <h3 class="rule-card__title">{r.title}</h3>
+            <p class="rule-card__summary">{r.summary}</p>
+
+            <div class="rule-card__tuning">
+              <span class="meta-label" style="margin-bottom:4px">False Positives &amp; Tuning</span>
+              <p>{r.falsePositives}</p>
+            </div>
+
+            <div class="rule-card__tactics">
+              {r.tactics.map((t) => <span class="pill">{t}</span>)}
+            </div>
+
+            <details class="rule-code">
+              <summary class="rule-code__toggle">Inspect Rule Snippet</summary>
+              <div class="terminal rule-code__term">
+                <div class="terminal__bar">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="terminal__title">{r.kind === 'sigma' ? 'sigma.yml' : 'rule.yar'}</span>
+                  <button class="copy-btn" type="button" data-copy={r.snippet}>copy</button>
+                </div>
+                <pre><code>{r.snippet}</code></pre>
+              </div>
+            </details>
+
+            <footer class="rule-card__foot">
+              <a
+                class="rule-link-primary"
+                href={withBase(r.fileUrl, base)}
+                download={r.fileUrl.endsWith('.yml') || r.fileUrl.endsWith('.yar') ? '' : undefined}
+              >
+                {r.fileUrl.endsWith('.yml') || r.fileUrl.endsWith('.yar') ? 'Download Rule File ↓' : 'Open Rule Pack →'}
+              </a>
+              <a href={`${base}cases/${r.caseId}/`}>Case: {r.caseLabel} →</a>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 2: Threat Hunting Playbooks -->
+    <section class="section" id="hunts">
+      <header class="section-head">
+        <p class="kicker">Assume Breach · KQL &amp; Splunk SPL</p>
+        <h2>Threat Hunting Playbooks ({huntPlaybooks.length})</h2>
+        <p class="lede">
+          Hypothesis-driven hunts structured with required telemetry, dual SIEM queries (Microsoft
+          Sentinel/Defender KQL and Splunk SPL), noise baselines, and investigation pivots.
+        </p>
+      </header>
+
+      <div class="hunts-list">
+        {huntPlaybooks.map((h) => (
+          <article class="hunt-card" id={h.id}>
+            <div class="hunt-card__head">
+              <div>
+                <p class="meta-label" style="margin-bottom:6px">
+                  {h.platform} {h.spoilerFree ? '· SPOILER-FREE TTP' : ''}
+                </p>
+                <h3 class="hunt-card__title">{h.title}</h3>
+              </div>
+              <a class="btn" href={`${base}cases/${h.caseId}/`}>Case: {h.caseLabel} →</a>
+            </div>
+
+            <div class="hunt-card__tactics">
+              {h.tactics.map((t) => <span class="pill pill--accent">{t}</span>)}
+            </div>
+
+            <dl class="hunt-meta">
+              <div>
+                <dt>Hypothesis</dt>
+                <dd>{h.hypothesis}</dd>
+              </div>
+              <div>
+                <dt>Telemetry</dt>
+                <dd>{h.telemetry}</dd>
+              </div>
+            </dl>
+
+            <div class="hunt-queries">
+              <div class="terminal">
+                <div class="terminal__bar">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="terminal__title">Microsoft KQL</span>
+                  <button class="copy-btn" type="button" data-copy={h.kql}>copy</button>
+                </div>
+                <pre><code>{h.kql}</code></pre>
+              </div>
+
+              <div class="terminal">
+                <div class="terminal__bar">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="terminal__title">Splunk SPL</span>
+                  <button class="copy-btn" type="button" data-copy={h.spl}>copy</button>
+                </div>
+                <pre><code>{h.spl}</code></pre>
+              </div>
+            </div>
+
+            <dl class="hunt-meta hunt-meta--foot">
+              <div>
+                <dt>Noise Tuning</dt>
+                <dd>{h.tuning}</dd>
+              </div>
+              <div>
+                <dt>Triage Pivot</dt>
+                <dd>{h.pivot}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+  </section>
+</Base>
+
+<style>
+  .det-page {
+    padding-block: clamp(28px, 5vw, 64px) 84px;
+  }
+
+  .det-hero {
+    border: 1px solid var(--rule);
+    border-top: 3px double var(--rule);
+    border-radius: 14px;
+    padding: clamp(20px, 3.5vw, 32px);
+    background: var(--bg);
+    background-image: radial-gradient(var(--paper-rule) 1px, transparent 1px);
+    background-size: 16px 16px;
+    margin-bottom: 24px;
+  }
+
+  .det-hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.06;
+  }
+
+  .det-hero__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .section-head {
+    margin-bottom: 24px;
+  }
+
+  .det-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .filter-btn.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .rule-card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: clamp(18px, 3vw, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rule-card.hidden {
+    display: none;
+  }
+
+  .rule-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .rule-card__left-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .rule-card__plat {
+    margin: 0;
+    font-size: 10.5px;
+  }
+
+  .pill--sigma {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-tint);
+  }
+
+  .pill--yara {
+    border-color: #38bdf8;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .pill--validated {
+    border-color: #34d399;
+    color: #34d399;
+  }
+
+  .pill--exp {
+    border-style: dashed;
+    color: var(--ink-soft);
+  }
+
+  .rule-card__title {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 20px);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.3;
+    color: var(--ink);
+    text-shadow: none;
+  }
+
+  .rule-card__summary {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .rule-card__tuning {
+    padding: 10px 12px;
+    border-left: 2px solid var(--accent);
+    background: var(--bg);
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .rule-card__tactics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .rule-code__toggle {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .rule-code__term {
+    margin-top: 10px;
+  }
+
+  .rule-card__foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .rule-link-primary {
+    font-weight: 600;
+  }
+
+  .hunts-list {
+    display: grid;
+    gap: 24px;
+  }
+
+  .hunt-card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: clamp(18px, 3vw, 26px);
+    display: grid;
+    gap: 16px;
+  }
+
+  .hunt-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px 18px;
+  }
+
+  .hunt-card__title {
+    font-family: var(--serif);
+    font-size: clamp(19px, 2.4vw, 22px);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.3;
+    color: var(--ink);
+    text-shadow: none;
+  }
+
+  .hunt-card__tactics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hunt-meta {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    font-size: 13.5px;
+  }
+
+  .hunt-meta > div {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+
+  .hunt-meta dt {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+
+  .hunt-meta dd {
+    margin: 0;
+    color: var(--ink-soft);
+    min-width: 0;
+  }
+
+  .hunt-queries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .hunt-queries > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 900px) {
+    .rules-grid,
+    .hunt-queries {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hunt-meta > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .det-hero__jump {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-det-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#rulesGrid .rule-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.detFilter || 'all';
+      buttons.forEach((b) => {
+        const match = b === btn;
+        b.classList.toggle('is-active', match);
+        b.setAttribute('aria-pressed', String(match));
+      });
+      cards.forEach((card) => {
+        const show =
+          f === 'all' ||
+          card.dataset.kind === f ||
+          card.dataset.status === f;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>

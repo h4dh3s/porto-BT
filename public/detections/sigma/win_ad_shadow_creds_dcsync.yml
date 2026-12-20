@@ -1,0 +1,35 @@
+title: Active Directory Shadow Credentials (msDS-KeyCredentialLink) or DCSync Activity
+id: 8d21a4c5-5b49-4f01-9f22-55d102a31707
+status: experimental
+description: Detects directory modification of msDS-KeyCredentialLink (Event ID 5136), anomalous PKINIT TGT requests (4768 PreAuthType 16), or non-DC DCSync replication (4662).
+author: h4dh3s
+date: 2026/12/06
+references:
+    - https://attack.mitre.org/techniques/T1098/
+    - https://attack.mitre.org/techniques/T1003/006/
+    - https://h4dh3s.pages.dev/cases/cf-sherlock-sasync/
+tags:
+    - attack.credential_access
+    - attack.persistence
+    - attack.t1003.006
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_shadow_creds:
+        EventID: 5136
+        AttributeLDAPDisplayName: 'msDS-KeyCredentialLink'
+    selection_pkinit:
+        EventID: 4768
+        PreAuthType: '16'
+    selection_dcsync:
+        EventID: 4662
+        Properties|contains:
+            - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+            - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+    filter_machine_accounts:
+        SubjectUserName|endswith: '$'
+    condition: selection_shadow_creds or selection_pkinit or (selection_dcsync and not filter_machine_accounts)
+falsepositives:
+    - Windows Hello for Business provisioning (for Event ID 5136/4768) or authorized AD backup/sync service accounts (for Event ID 4662)
+level: critical

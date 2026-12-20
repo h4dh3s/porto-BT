@@ -1,0 +1,339 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cases, listedCases } from '../../data/cases';
+import { profile } from '../../data/profile';
+import { renderWriteup } from '../../utils/markdown';
+import { withBase } from '../../utils/url';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { id: c.id } }));
+}
+
+const { id } = Astro.params;
+const c = cases.find((x) => x.id === id);
+if (!c) throw new Error(`Case ${id} not found`);
+
+const base = import.meta.env.BASE_URL;
+const parentCase = c.parentId ? cases.find((x) => x.id === c.parentId) : undefined;
+const title = `${c.codename} — ${profile.fullName} (${profile.name})`;
+const description = c.summary.slice(0, 155);
+
+const domainLabels: Record<string, string> = {
+  dfir: 'Digital Forensics & Incident Response',
+  malware: 'Malware Reverse Engineering',
+  detection: 'Detection Engineering',
+  hunt: 'Threat Hunting',
+  audit: 'Smart Contract Security Audit',
+  soc: 'SOC Operations & Triage',
+  cloud: 'Cloud Security',
+};
+
+const trackLabels: Record<string, string> = {
+  research: 'IR & Threat Research',
+  labs: 'Blue Team & Cloud Labs',
+  ctf: 'CTF & RE Compendiums',
+  audit: 'Smart Contract Security',
+};
+
+const domainLabel = c.domains.map((d) => domainLabels[d] ?? d.toUpperCase()).join(' · ');
+const trackLabel = trackLabels[c.track] ?? c.track;
+const writeupHtml = c.writeup ? renderWriteup(c.writeup, base) : '';
+const flowNodes = c.techniques.slice(0, 4);
+---
+
+<Base title={title} description={description} ogImage={`${base}og-image.png`}>
+  <article class="container case-detail">
+    <nav class="case-breadcrumb" aria-label="Breadcrumb">
+      <a href={`${base}cases/`} class="kicker">← Back to Case Archive</a>
+      {parentCase && (
+        <>
+          <span class="kicker" aria-hidden="true">/</span>
+          <a href={`${base}cases/${parentCase.id}/`} class="kicker">{parentCase.codename}</a>
+        </>
+      )}
+    </nav>
+
+    <!-- Case Report Header -->
+    <header class="case-header">
+      <p class="meta-label">
+        CASE REPORT · {c.id} · {c.date} · {c.sourceLabel.toUpperCase()} · {trackLabel.toUpperCase()}
+      </p>
+      <h1 class="case-title">{c.codename}</h1>
+      <p class="lede">{c.summary}</p>
+
+      {c.spoilerFree && (
+        <aside class="spoiler-banner" role="note">
+          <strong>Spoiler-Free Methodology Summary (HTB Sherlock Policy)</strong>
+          <span>
+            Exact task answers, challenge flags, credentials, and identifying lab answers are intentionally withheld to preserve the learning experience for other practitioners.
+          </span>
+        </aside>
+      )}
+
+      <div class="table-wrap">
+        <table class="report-table report-table--kv">
+          <tbody>
+            <tr><th>Case ID</th><td><code>{c.id}</code> · {c.date}</td></tr>
+            <tr><th>Track &amp; Source</th><td>{trackLabel} · <strong>{c.sourceLabel}</strong></td></tr>
+            <tr><th>Domains</th><td>{domainLabel}</td></tr>
+            <tr><th>Role</th><td>{c.role}</td></tr>
+            <tr><th>Outcome</th><td>{c.outcomeMetric}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </header>
+
+    {flowNodes.length > 0 && (
+      <section class="case-diagram" aria-label="Analytical flow diagram">
+        <p class="meta-label" style="margin-bottom:10px">
+          {c.track === 'audit' ? 'CWE & Verification Chain' : 'Analytical & ATT&CK Chain'}
+        </p>
+        <svg viewBox="0 0 880 96" class="flow-svg" role="img" aria-label="Technique progression diagram">
+          {flowNodes.map((t, idx) => {
+            const x = 8 + idx * 222;
+            return (
+              <g>
+                {idx > 0 && (
+                  <line x1={x - 20} y1="48" x2={x - 2} y2="48" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 2" />
+                )}
+                <rect x={x} y="10" width="200" height="76" rx="10" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.2" />
+                <text x={x + 14} y="34" class="flow-id">{t.attackId}</text>
+                <text x={x + 14} y="56" class="flow-name">{t.name.slice(0, 26)}{t.name.length > 26 ? '…' : ''}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </section>
+    )}
+
+    {c.writeup && (
+      <section class="section writeup-section">
+        <h2>{c.id.startsWith('cf-flareon12') ? 'FLARE-On 12 — Reverse Engineering Playbook' : 'Investigation Report & Technical Findings'}</h2>
+        <div class="writeup-content" set:html={writeupHtml}></div>
+      </section>
+    )}
+
+    {c.scope && (
+      <section class="section case-section">
+        <h2>Scope &amp; Constraints</h2>
+        <p class="lede">{c.scope.summary}</p>
+        {c.scope.tools.length > 0 && (
+          <div class="table-wrap" style="margin-top:16px">
+            <table class="report-table">
+              <thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
+              <tbody>
+                {c.scope.tools.map((t) => (
+                  <tr><td><code>{t.tool}</code></td><td>{t.purpose}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {c.glossary && c.glossary.length > 0 && (
+          <>
+            <h3 class="sub-heading">Glossary</h3>
+            <div class="table-wrap" style="margin-top:8px">
+              <table class="report-table report-table--kv">
+                <tbody>
+                  {c.glossary.map((g) => (
+                    <tr><th>{g.term}</th><td>{g.definition}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
+    )}
+
+    <section class="section case-section">
+      <h2>{c.track === 'audit' ? 'CWE / Vulnerability Mapping' : 'MITRE ATT&CK Mapping'}</h2>
+      <ul class="pill-list" role="list" style="margin-top:12px">
+        {c.techniques.map((t) => (
+          <li>
+            <a
+              class="pill pill--accent"
+              href={t.attackId.startsWith('CWE') ? `https://cwe.mitre.org/data/definitions/${t.attackId.split('-')[1]}.html` : `https://attack.mitre.org/techniques/${t.attackId.replace('.', '/')}`}
+              target="_blank"
+              rel="noopener"
+            >
+              {t.attackId} — {t.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {c.timeline && c.timeline.length > 0 && (
+      <section class="section case-section">
+        <h2>{c.spoilerFree ? 'Analytical Workflow (UTC-Normalized)' : 'Timeline (UTC)'}</h2>
+        <p class="lede" style="margin-top:8px">Each row maps verified telemetry from artefact to cross-validated finding.</p>
+        <div class="table-wrap" style="margin-top:16px">
+          <table class="report-table report-table--timeline">
+            <thead><tr><th>Time / Stage</th><th>Artefact</th><th>Finding &amp; Validation</th></tr></thead>
+            <tbody>
+              {c.timeline.map((row) => (
+                <tr>
+                  <td class="col-time"><code>{row.time}</code></td>
+                  <td>{row.artefact}</td>
+                  <td>{row.finding}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {c.iocs && c.iocs.length > 0 && (
+      <section class="section case-section">
+        <h2>{c.spoilerFree ? 'Artifact Scope (Redacted)' : 'Defanged IOCs & Evidence'}</h2>
+        <pre class="ioc-block"><code>{c.iocs.join('\n')}</code></pre>
+      </section>
+    )}
+
+    <section class="section case-section">
+      <h2>Artifacts &amp; Reproducibility</h2>
+      {c.links.length > 0 ? (
+        <ul class="artifact-links-list">
+          {c.links.map((l) => (
+            <li>
+              {l.url ? (
+                <a href={withBase(l.url, base)} rel={l.url.startsWith('http') ? 'noopener' : undefined} target={l.url.startsWith('http') ? '_blank' : undefined}>
+                  [ {l.kind} ] {l.label} ↗
+                </a>
+              ) : (
+                <span class="pill">{l.label}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="lede" style="font-size:14px">
+          Technical summary &amp; methodology report — raw lab/client exhibits are omitted. Contact <a href={`mailto:${profile.email}?subject=Case%20Inquiry%20(${c.id})`}>{profile.email}</a> for walkthrough discussion.
+        </p>
+      )}
+    </section>
+
+    {c.recommendations && c.recommendations.length > 0 && (
+      <section class="section recommendations-section">
+        <h2>Defensive Recommendations</h2>
+        <ul class="recommendations-list">
+          {c.recommendations.map((rec) => (
+            <li>{rec}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <footer class="case-footer">
+      <p class="meta-label">Next</p>
+      <div class="case-footer__links">
+        <a href={`${base}cases/`}>Browse all {listedCases.length} cataloged reports →</a>
+        <span class="case-footer__sep" aria-hidden="true">·</span>
+        <a href={`${base}#contact`}>Direct contact →</a>
+      </div>
+    </footer>
+  </article>
+
+  <style>
+    .case-detail { padding-block: clamp(24px, 5vw, 48px) 64px; }
+    .case-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .case-breadcrumb .kicker { margin-bottom: 0; }
+    .case-section { padding-block: clamp(24px, 4vw, 32px); }
+    .case-header { border: 1px solid var(--rule); border-top: 3px double var(--rule); border-radius: 14px; padding: clamp(16px, 3vw, 24px); background: var(--bg); background-image: radial-gradient(var(--paper-rule) 1px, transparent 1px); background-size: 16px 16px; }
+    .case-title { font-size: clamp(24px, 5vw, 40px); line-height: 1.08; margin-top: 8px; overflow-wrap: break-word; }
+
+    .spoiler-banner {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      background: var(--accent-tint);
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .spoiler-banner strong { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .case-diagram {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow-x: auto;
+    }
+    .flow-svg { width: 100%; min-width: 560px; height: auto; display: block; }
+    .flow-id { font-family: var(--mono); font-size: 12px; font-weight: 700; fill: var(--accent); }
+    .flow-name { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-soft); }
+
+    .sub-heading { margin-top: 18px; font-size: 16px; }
+    .writeup-section { background: var(--bg-surface); border: 1px solid var(--rule-soft); border-radius: 12px; padding: clamp(14px, 3vw, 22px); margin-top: 24px; }
+    .writeup-content { margin-top: 14px; font-size: clamp(14px, 2vw, 16px); overflow-wrap: anywhere; word-break: break-word; }
+    .writeup-content :global(h2),
+    .writeup-content :global(h3),
+    .writeup-content :global(h4) { margin-top: 18px; margin-bottom: 8px; line-height: 1.15; }
+    .writeup-content :global(p) { margin-bottom: 12px; color: var(--ink-soft); }
+    .writeup-content :global(blockquote) { margin: 12px 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--accent-tint); border-radius: 0 8px 8px 0; font-size: 14px; color: var(--ink); }
+    .writeup-content :global(ul),
+    .writeup-content :global(ol) { margin: 8px 0 14px; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-soft); }
+    .writeup-content :global(code) { font-size: 0.88em; background: var(--bg); border: 1px solid var(--rule-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; word-break: break-word; }
+    .writeup-content :global(pre.ioc-block code) { background: transparent; border: none; padding: 0; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .pill-list li { max-width: 100%; }
+    .report-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; }
+    .report-table th, .report-table td { text-align: left; padding: 8px 10px; border: 1px solid var(--rule-soft); vertical-align: top; overflow-wrap: break-word; }
+    .report-table th { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); background: var(--bg-surface); }
+    .report-table--kv th { width: 160px; }
+    .report-table td { color: var(--ink-soft); }
+    .report-table td.col-time { min-width: 112px; white-space: nowrap; }
+    .report-table code { font-size: 12px; }
+    .ioc-block { margin-top: 12px; background: var(--bg-surface); border: 1px solid var(--rule-soft); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 12px; line-height: 1.6; max-width: 100%; }
+    .ioc-block code { font-family: var(--font-mono); color: var(--ink-soft); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+    .artifact-links-list { margin-top: 12px; display: grid; gap: 10px; list-style: none; padding: 0; }
+    .artifact-links-list a { overflow-wrap: anywhere; word-break: break-word; }
+    .recommendations-section { background: var(--blueprint-tint); border-radius: 12px; padding: clamp(16px, 3vw, 22px); margin-top: 8px; }
+    .recommendations-list { margin-top: 10px; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; color: var(--ink-soft); overflow-wrap: break-word; }
+    .case-footer { margin-top: 32px; padding-top: 16px; border-top: 1px dashed var(--rule-soft); }
+    .case-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .case-footer__sep { color: var(--ink-mute); }
+
+    @media (max-width: 640px) {
+      .report-table--kv,
+      .report-table--kv tbody,
+      .report-table--kv tr,
+      .report-table--kv th,
+      .report-table--kv td {
+        display: block;
+        width: 100%;
+      }
+      .report-table--kv tr {
+        border: 1px solid var(--rule-soft);
+        border-radius: 8px;
+        margin-bottom: 8px;
+        overflow: hidden;
+      }
+      .report-table--kv th {
+        border: none;
+        border-bottom: 1px solid var(--rule-soft);
+        padding: 6px 10px;
+      }
+      .report-table--kv td {
+        border: none;
+        padding: 8px 10px;
+      }
+      .report-table--timeline {
+        min-width: 540px;
+      }
+      .ioc-block {
+        padding: 12px;
+        font-size: 11.5px;
+      }
+      .case-footer__sep {
+        display: none;
+      }
+    }
+  </style>
+</Base>

@@ -1,0 +1,246 @@
+---
+import Base from '../layouts/Base.astro';
+import Terminal from '../components/Terminal.astro';
+import FigCarousel from '../components/FigCarousel.astro';
+import HeroDfirBoard from '../components/HeroDfirBoard.astro';
+import DfirEvidence from '../components/DfirEvidence.astro';
+import Marquee from '../components/Marquee.astro';
+import Stats from '../components/Stats.astro';
+import Specializations from '../components/Specializations.astro';
+import Cases from '../components/Cases.astro';
+import ArtifactSpotlight from '../components/ArtifactSpotlight.astro';
+import Certifications from '../components/Certifications.astro';
+import About from '../components/About.astro';
+import DirectContact from '../components/DirectContact.astro';
+import { profile } from '../data/profile';
+
+const terminalLines = [
+  { kind: 'cmd' as const, text: 'volatility3 -f memdump.lime linux.pslist' },
+  { kind: 'out' as const, text: 'root bash PID 22714 -> dnsmasq hijack + ephemeral nginx proxy' },
+  { kind: 'cmd' as const, text: 'chainsaw query rules/ -m EVTX/ --json | jq .hits' },
+  { kind: 'out' as const, text: 'T1059.001 PowerShell IEX & EID 4663 browser credential access' },
+  { kind: 'cmd' as const, text: 'python extract_xloader_config.py sample.bin' },
+  { kind: 'out' as const, text: '1 primary C2 extracted + 64 decoy domains isolated statically' },
+];
+---
+
+<Base>
+  {/* ---------- HERO — streamlined masthead with DFIR board beside title ---------- */}
+  <section class="hero container" id="top">
+    <p class="meta-label hero__meta">
+      {profile.name} · blue team v{new Date().getFullYear()} <span>dfir · detection engineering · UTC-normalized</span>
+    </p>
+
+    <div class="hero__masthead">
+      <div class="hero__main">
+        <h1 class="hero__title">
+          Defending networks<br />
+          <em>from first principles.</em>
+        </h1>
+        <p class="lede hero__lede">{profile.tagline}</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={`${import.meta.env.BASE_URL}cases/`}>Browse Case Archive</a>
+          <a class="btn" href={`${import.meta.env.BASE_URL}#cases`}>Featured Work</a>
+          {profile.cvUrl && (<a class="btn" href={`${import.meta.env.BASE_URL}${profile.cvUrl.replace(/^\//, '')}`}>Download CV ↓</a>)}
+          <a
+            class="btn"
+            href={profile.socials.find((s) => s.platform === 'github')?.url}
+            rel="noopener"
+            target="_blank"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero__side" aria-label="Incident response lifecycle">
+        <HeroDfirBoard />
+        <p class="hero__side-caption">NIST 800-61 — 6 steps, one loop. Evidence-first triage feeding durable detections.</p>
+      </aside>
+    </div>
+
+    <details class="hero-workbench">
+      <summary class="hero-workbench__toggle">
+        <span>Inspect Live Triage Workbench &amp; Evidence Figures</span>
+        <span class="meta-label" style="margin:0">Toggle terminal + $MFT specimen + 3 figures</span>
+      </summary>
+      <div class="hero-workbench__body">
+        <DfirEvidence />
+        <div class="hero__grid">
+          <Terminal title="triage.sh — live workflow" lines={terminalLines} copyText="volatility3 -f memdump.lime linux.pslist && chainsaw query rules/ -m EVTX/" />
+          <FigCarousel />
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <Marquee />
+  <Stats />
+  <Specializations />
+  <Cases />
+  <ArtifactSpotlight />
+  <Certifications />
+  <About />
+  <DirectContact />
+
+  <style>
+    .hero {
+      padding-block: clamp(28px, 5vw, 68px) 32px;
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 12px;
+    }
+    .hero__meta span {
+      color: var(--blueprint);
+    }
+
+    .hero__masthead {
+      display: grid;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .hero__main {
+      min-width: 0;
+    }
+
+    .hero__title {
+      font-size: clamp(34px, 7.5vw, 72px);
+      max-width: 14ch;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero__lede {
+      margin-top: 18px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .hero__side {
+      min-width: 0;
+    }
+    .hero__side-caption {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-mute);
+      line-height: 1.5;
+    }
+
+    .hero-workbench {
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: 12px 16px;
+    }
+
+    .hero-workbench__toggle {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      list-style: none;
+    }
+
+    .hero-workbench__toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .hero-workbench__toggle::before {
+      content: '▸ ';
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .hero-workbench[open] .hero-workbench__toggle::before {
+      content: '▾ ';
+    }
+
+    .hero-workbench__body {
+      margin-top: 18px;
+    }
+
+    @media (min-width: 1280px) {
+      .hero__masthead {
+        grid-template-columns: minmax(0, 1fr) minmax(380px, 460px);
+        column-gap: clamp(28px, 4vw, 44px);
+        align-items: center;
+      }
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-top: 24px;
+    }
+
+    .hero__grid > * {
+      min-width: 0;
+    }
+
+    .fig-svg {
+      width: 100%;
+      height: auto;
+      color: var(--ink);
+    }
+
+    :global(.fig-svg .svg-label) {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      fill: currentColor;
+    }
+
+    :global(.fig-svg .svg-sub) {
+      font-family: var(--mono);
+      font-size: 10px;
+      fill: var(--muted);
+    }
+
+    :global(.terminal .prompt) {
+      color: var(--code-prompt);
+    }
+
+    :global(.terminal .dim) {
+      color: rgba(215, 252, 233, 0.55);
+    }
+
+    @media (max-width: 900px) {
+      .hero__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</Base>

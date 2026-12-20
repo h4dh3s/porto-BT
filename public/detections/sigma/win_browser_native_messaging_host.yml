@@ -1,0 +1,36 @@
+title: Unauthorized Chromium Native Messaging Host Registry Registration
+id: 3f54d119-0a2e-4f77-9e32-8c7b19d21606
+status: experimental
+description: Detects registration of Chromium/Chrome/Edge NativeMessagingHosts keys pointing to binaries or scripts outside Program Files.
+author: h4dh3s
+date: 2026/12/06
+references:
+    - https://attack.mitre.org/techniques/T1176/
+    - https://h4dh3s.pages.dev/cases/cf-sherlock-broken-tab/
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1176
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection_reg:
+        TargetObject|contains:
+            - '\Google\Chrome\NativeMessagingHosts\'
+            - '\Microsoft\Edge\NativeMessagingHosts\'
+    selection_suspicious_path:
+        Details|contains:
+            - '\Users\'
+            - '\AppData\'
+            - '\Temp\'
+            - '\ProgramData\'
+            - '.json'
+    filter_program_files:
+        Details|startswith:
+            - 'C:\Program Files\'
+            - 'C:\Program Files (x86)\'
+    condition: selection_reg and selection_suspicious_path and not filter_program_files
+falsepositives:
+    - Per-user password manager or developer extension helpers installed inside user profile directories
+level: high

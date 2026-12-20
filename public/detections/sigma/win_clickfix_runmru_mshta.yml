@@ -1,0 +1,35 @@
+title: ClickFix User-Assisted Proxy Execution via Explorer RunMRU
+id: 7a91c3e2-8f12-4c88-b410-12a4e8c21505
+status: experimental
+description: Generic behavioral detection for ClickFix social-engineering execution where explorer.exe (Win+R) launches mshta, powershell, or curl fetching remote scripts.
+author: h4dh3s
+date: 2026/12/06
+references:
+    - https://attack.mitre.org/techniques/T1204/004/
+    - https://h4dh3s.pages.dev/cases/cf-sherlock-chameleon/
+tags:
+    - attack.execution
+    - attack.defense_evasion
+    - attack.t1204.004
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_explorer:
+        ParentImage|endswith: '\explorer.exe'
+    selection_lolbin_url:
+        Image|endswith:
+            - '\mshta.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\cmd.exe'
+        CommandLine|contains:
+            - 'http://'
+            - 'https://'
+            - 'Invoke-Expression'
+            - 'DownloadString'
+            - 'mshta'
+    condition: selection_explorer and selection_lolbin_url
+falsepositives:
+    - Administrators manually running legitimate remote setup one-liners via Win+R (rare in hardened user workstations)
+level: high

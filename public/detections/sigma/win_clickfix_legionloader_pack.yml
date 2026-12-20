@@ -1,0 +1,172 @@
+---
+title: ClickFix Obfuscated CMD Curl Staging with Decimal IP Address
+id: 7a9f2d41-6b3e-4c88-9c12-118202612191
+status: test
+description: Detects ClickFix-style command execution chaining variable-obfuscated curl downloads into %TEMP% using decimal IPv4 notation and a for /f loop to execute downloaded commands. Newly developed custom rule.
+author: Sentinel-0x DFIR Lab
+date: 2026/12/19
+references:
+    - Case CASE-2026-12-19-CLICKFIX-FRAMEXTV (EVD-05)
+tags:
+    - attack.execution
+    - attack.t1059.003
+    - attack.t1204.004
+    - attack.defense_evasion
+    - attack.t1027.010
+    - attack.command_and_control
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_cmd:
+        Image|endswith: '\cmd.exe'
+        CommandLine|contains|all:
+            - 'set '
+            - 'for /f'
+            - 'call %'
+    selection_curl_decimal:
+        Image|endswith: '\curl.exe'
+        CommandLine|contains:
+            - '-sLo'
+            - '-Lo'
+        CommandLine|re: '\b[0-9]{9,10}/'
+    condition: selection_cmd or selection_curl_decimal
+falsepositives:
+    - Rare administrative scripts using decimal IPv4 notation with curl.exe or dynamic batch variable expansion
+level: critical
+x-required-telemetry: 'Sysmon Event ID 1 or Windows Security Event ID 4688 with ProcessCreationIncludeCmdLine_Enabled=1'
+x-validation-status: 'Logic-verified against captured Run-1 Sysmon_Operational.evtx (PID 4396, 6452, 472); not yet deployed in production SIEM'
+---
+title: ClickFix PowerShell Dictionary Nibble Loader or WPF CloudTrust Decoy
+id: 9c4e1b08-3d7a-4f22-8e45-228202612192
+status: test
+description: Detects PowerShell Script Block (EID 4104) containing 16-word dictionary nibble decoding with CreateDelegate reflection OR WPF Cloudflare decoy (#F38020) combined with AES/VirtualAlloc/CreateThread shellcode loading. Newly developed custom rule.
+author: Sentinel-0x DFIR Lab
+date: 2026/12/19
+references:
+    - Case CASE-2026-12-19-CLICKFIX-FRAMEXTV (EVD-06)
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.defense_evasion
+    - attack.t1027.010
+    - attack.t1620
+logsource:
+    product: windows
+    category: ps_script
+detection:
+    selection_nibble_loader:
+        ScriptBlockText|contains|all:
+            - 'CreateDelegate([Func[string, scriptblock]])'
+            - '[Array]::IndexOf('
+            - '-shl'
+            - '-bor'
+    selection_wpf_shellcode:
+        ScriptBlockText|contains|all:
+            - 'PresentationFramework'
+            - 'Windows.Markup.XamlReader'
+            - 'System.Security.Cryptography.Aes'
+            - 'VirtualAlloc'
+            - 'CreateThread'
+    condition: selection_nibble_loader or selection_wpf_shellcode
+falsepositives:
+    - None expected in production environments
+level: critical
+x-required-telemetry: 'Microsoft-Windows-PowerShell/Operational Event ID 4104 (Script Block Logging enabled)'
+x-validation-status: 'Logic-verified against captured Run-1 PowerShell_Operational.evtx (EID 4104 decoded Stage-2 script); not yet deployed in production SIEM'
+---
+title: PowerShell Hidden ExecutionPolicy Bypass Spawning C# Compiler (csc.exe)
+id: 4b2a9e77-8f11-4a09-a103-338202612193
+status: test
+description: Detects hidden PowerShell (-w h -ep bypass) spawning csc.exe via Add-Type to compile temporary P/Invoke DLLs in %TEMP%. Newly developed custom rule.
+author: Sentinel-0x DFIR Lab
+date: 2026/12/19
+references:
+    - Case CASE-2026-12-19-CLICKFIX-FRAMEXTV (EVD-07 / EVD-08)
+tags:
+    - attack.defense_evasion
+    - attack.t1027.004
+    - attack.t1564.003
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith: '\powershell.exe'
+        Image|endswith: '\csc.exe'
+        ParentCommandLine|contains|all:
+            - '-ep bypass'
+            - '-w h'
+    condition: selection
+falsepositives:
+    - Legitimate automated IT/RMM/Intune deployment scripts invoking hidden PowerShell with Add-Type (tune by excluding signed vendor scripts)
+level: high
+x-required-telemetry: 'Sysmon Event ID 1 or EDR ProcessRollup with ParentCommandLine'
+x-validation-status: 'Logic-verified against Run-1 Sysmon_Operational.evtx (PPID 644 -> PID 996); requires enterprise baseline tuning'
+---
+title: LegionLoader (Satacom) Hardcoded Vivaldi User-Agent and /nfront.php or /nback.php C2
+id: 2e8c5f14-1a9d-4d61-b877-448202612194
+status: test
+description: Detects HTTP/HTTPS POST requests matching LegionLoader C2 check-in (/nfront.php or /nback.php) with hardcoded Vivaldi 5.3.2679.68 User-Agent, or requests to observed campaign C2/TDS domains. Newly developed custom rule.
+author: Sentinel-0x DFIR Lab
+date: 2026/12/19
+references:
+    - Case CASE-2026-12-19-CLICKFIX-FRAMEXTV (EVD-09 / EVD-11)
+tags:
+    - attack.command_and_control
+    - attack.t1071.001
+    - attack.t1573.001
+logsource:
+    category: proxy
+detection:
+    selection_ua:
+        c-useragent|contains: 'Chrome/114.0.0.0 Safari/537.36 Vivaldi/5.3.2679.68'
+    selection_uri:
+        cs-method: 'POST'
+        cs-uri-path|endswith:
+            - '/nfront.php'
+            - '/nback.php'
+    selection_domain:
+        c-uri|contains:
+            - 'goldeneggnovato.com'
+            - 'otakumediaconsult.bond'
+            - 'mangatrafficpro.pics'
+            - 'tcliktrc.online'
+            - '94.26.83.182'
+    condition: (selection_ua and selection_uri) or selection_domain
+falsepositives:
+    - Extremely rare legacy Vivaldi 5.3 (June 2022) browsers if selection_ua is used without selection_uri
+level: critical
+x-required-telemetry: 'TLS-inspecting Secure Web Gateway (SWG) or Proxy logs with HTTP method, URI path, and User-Agent'
+x-validation-status: 'Logic-verified against Run-2 FakeNet-NG capture (http_post_20261219_182516.txt); not yet deployed in production SWG'
+---
+title: LegionLoader Stage-7 Chrome ABE Bypass Masqueraded PNG Artifacts and GUID Named Pipe
+id: 6d3f8a92-4c1b-4e05-9f44-558202612195
+status: experimental
+description: Detects static-config masqueraded filenames (Svie24xHm5.png, jaw9Bytr4W.png) associated with LegionLoader Stage-6/7 Chrome App-Bound Encryption extraction. Newly developed experimental rule (based on static RE; not triggered dynamically in lab).
+author: Sentinel-0x DFIR Lab
+date: 2026/12/19
+references:
+    - Case CASE-2026-12-19-CLICKFIX-FRAMEXTV (EVD-11 / EVD-12)
+tags:
+    - attack.credential_access
+    - attack.t1555.003
+    - attack.defense_evasion
+    - attack.t1036.005
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|endswith:
+            - '\Svie24xHm5.png'
+            - '\jaw9Bytr4W.png'
+    condition: selection
+falsepositives:
+    - None expected (campaign-specific randomized filenames)
+level: high
+x-required-telemetry: 'Sysmon Event ID 11 (FileCreate)'
+x-validation-status: 'Experimental - derived from statically decrypted Stage-6 Table 0x140076dc0; not dynamically triggered under FakeNet-NG containment'

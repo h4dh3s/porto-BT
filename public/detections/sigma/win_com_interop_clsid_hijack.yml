@@ -1,0 +1,39 @@
+title: Anomalous User-Writable COM CLSID InprocServer32 Registration
+id: 9b4d4e11-621c-4d28-a38d-1f3e5f801101
+status: experimental
+description: Detects new COM CLSID InprocServer32 or LocalServer32 registry registrations pointing to binaries inside user-writable or temporary directories.
+author: h4dh3s
+date: 2026/12/06
+references:
+    - https://h4dh3s.pages.dev/cases/cf-op-phantom-com/
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1546.015
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection_key:
+        TargetObject|contains: '\Software\Classes\CLSID\'
+        TargetObject|endswith:
+            - '\InprocServer32\'
+            - '\LocalServer32\'
+    selection_path:
+        Details|contains:
+            - '\Users\'
+            - '\AppData\'
+            - '\ProgramData\'
+            - '\Windows\Temp\'
+            - '\Temp\'
+    filter_legitimate:
+        Image|endswith:
+            - '\msiexec.exe'
+            - '\regsvr32.exe'
+        Details|contains:
+            - '\AppData\Local\Microsoft\'
+            - '\AppData\Local\Programs\'
+    condition: selection_key and selection_path and not filter_legitimate
+falsepositives:
+    - Per-user developer tools, browser updaters, or IDE extensions registering COM handlers under AppData\Local\Programs
+level: high

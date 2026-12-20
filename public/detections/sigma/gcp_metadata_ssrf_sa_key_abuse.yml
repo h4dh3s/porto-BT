@@ -1,0 +1,27 @@
+title: GCP Service Account Key Creation After Secret Access or Metadata Query
+id: 4a12c709-7b5e-4e92-b013-91f8c2a01303
+status: experimental
+description: Detects creation of persistent user-managed GCP Service Account keys via IAM API, a common persistence step following SSRF metadata credential theft.
+author: h4dh3s
+date: 2026/12/06
+references:
+    - https://h4dh3s.pages.dev/cases/cf-gcp-cloud-sec-lab/
+tags:
+    - attack.persistence
+    - attack.credential_access
+    - attack.t1098.001
+logsource:
+    product: gcp
+    service: gcp.audit
+detection:
+    selection_iam:
+        data.protoPayload.methodName:
+            - 'google.iam.admin.v1.CreateServiceAccountKey'
+            - 'google.iam.admin.v1.CreateServiceAccount'
+    filter_automation:
+        data.protoPayload.authenticationInfo.principalEmail|endswith:
+            - '@cloudservices.gserviceaccount.com'
+    condition: selection_iam and not filter_automation
+falsepositives:
+    - Authorized CI/CD Terraform provisioning pipelines where iam.disableServiceAccountKeyCreation org policy is not enforced
+level: high

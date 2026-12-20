@@ -1,0 +1,45 @@
+title: Hidden PowerShell Staging With Scheduled Task or Run Key Persistence
+id: 6c8f3b22-403e-4b11-9c7b-2a4d89e11202
+status: experimental
+description: Detects cmd.exe spawning hidden PowerShell download/execution chains paired with schtasks persistence or named-pipe staging patterns.
+author: h4dh3s
+date: 2026/12/06
+references:
+    - https://h4dh3s.pages.dev/cases/cf-maldev-midnight-eclipse/
+tags:
+    - attack.execution
+    - attack.persistence
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith: '\cmd.exe'
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        CommandLine|contains|all:
+            - '-WindowStyle'
+            - 'Hidden'
+    selection_payload:
+        CommandLine|contains:
+            - 'Bypass'
+            - 'DownloadString'
+            - 'DownloadFile'
+            - 'FromBase64String'
+            - 'Invoke-Expression'
+    selection_schtask:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains|all:
+            - '/create'
+            - '/sc'
+        CommandLine|contains:
+            - 'onlogon'
+            - 'minute'
+            - 'AppData'
+            - '\Temp\'
+    condition: (selection_parent and selection_payload) or selection_schtask
+falsepositives:
+    - Administrative software deployment scripts or enterprise RMM agents creating scheduled maintenance tasks
+level: high

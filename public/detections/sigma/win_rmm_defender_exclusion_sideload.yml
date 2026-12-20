@@ -1,0 +1,31 @@
+title: Windows Defender Path Exclusion Followed by User-Path Service Sideloading
+id: 5c92b7e1-2d8a-4e55-a108-7b3c90f41808
+status: experimental
+description: Generic behavioral rule detecting Windows Defender exclusion additions in user-writable folders (Event ID 5007) or new services launching binaries from AppData/Temp.
+author: h4dh3s
+date: 2026/12/06
+references:
+    - https://attack.mitre.org/techniques/T1562/001/
+    - https://attack.mitre.org/techniques/T1574/002/
+    - https://h4dh3s.pages.dev/cases/cf-sherlock-mistic/
+tags:
+    - attack.defense_evasion
+    - attack.persistence
+    - attack.t1574.002
+logsource:
+    product: windows
+    service: windefend
+detection:
+    selection_exclusion:
+        EventID: 5007
+        NewValue|contains: '\Windows Defender\Exclusions\Paths\'
+        NewValue|contains|any:
+            - '\Users\'
+            - '\AppData\'
+            - '\Downloads\'
+            - '\Temp\'
+            - '\ProgramData\'
+    condition: selection_exclusion
+falsepositives:
+    - Developer workstation exclusions added by IT administrators for build toolchains (scope to approved GPO baselines)
+level: high

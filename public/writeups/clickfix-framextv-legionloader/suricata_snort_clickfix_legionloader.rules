@@ -1,0 +1,30 @@
+# ==============================================================================
+# PROPOSED NETWORK DETECTION RULES (SURICATA 7.x / SNORT 3 SYNTAX)
+# Case: CASE-2026-12-19-CLICKFIX-FRAMEXTV (ClickFix -> LegionLoader / Satacom)
+# Origin: Newly Developed / Proposed (Not Existing Public ET/Snort SIDs)
+# Validation Status: [PROPOSED - SYNTAX REVIEWED, NOT LIVE-TESTED ON SURICATA ENGINE]
+#   (suricata/snort binaries are not installed on this analyst host; test in
+#    staging IDS with phase2_real_chrome.pcapng, run1_dynamic.pcapng, and
+#    s6_dynamic.pcapng prior to production blocking)
+# ==============================================================================
+
+# 1. Proposed Suricata Rule: ClickFix Raw-IP HTTP Staging (Stage-1 & Stage-3 .bba)
+alert http $HOME_NET any -> 94.26.83.182 any (msg:"[PROPOSED] ClickFix Stage-1/Stage-3 Payload Fetch from 94.26.83.182"; flow:established,to_server; http.method; content:"GET"; http.uri; pcre:"/^\/(58\?|59\?|yrjrs\/trjtr\.bba)/i"; classtype:trojan-activity; reference:url,github.com/The-DFIR-Report/DFIR-Artifacts; metadata:case CASE-2026-12-19-CLICKFIX-FRAMEXTV, mitre_attack T1105, status proposed; sid:900121901; rev:1;)
+
+# 2. Proposed Suricata Rule: LegionLoader Hardcoded Vivaldi 5.3.2679.68 UA + /nfront.php or /nback.php
+#    (Applies to TLS-inspected HTTP/1.1 proxy mirrors or plaintext internal relays)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"[PROPOSED] LegionLoader (Satacom) C2 POST /nfront.php or /nback.php with Hardcoded Vivaldi 5.3 UA"; flow:established,to_server; http.method; content:"POST"; http.uri; pcre:"/\/(nfront|nback)\.php(\?|$)/i"; http.user_agent; content:"Chrome/114.0.0.0 Safari/537.36 Vivaldi/5.3.2679.68"; classtype:trojan-activity; metadata:case CASE-2026-12-19-CLICKFIX-FRAMEXTV, mitre_attack T1071.001, status proposed; sid:900121902; rev:1;)
+
+# 3. Proposed Suricata Rule: DNS Query for Observed LegionLoader C2 Domain (goldeneggnovato.com)
+alert dns $HOME_NET any -> any 53 (msg:"[PROPOSED] DNS Query for LegionLoader C2 Domain goldeneggnovato.com"; dns.query; content:"goldeneggnovato.com"; endswith; nocase; classtype:trojan-activity; metadata:case CASE-2026-12-19-CLICKFIX-FRAMEXTV, mitre_attack T1071.001, status proposed; sid:900121903; rev:1;)
+
+# 4. Proposed Suricata Rule: TLS SNI for Observed LegionLoader C2 (goldeneggnovato.com) + WinHTTP JA3
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"[PROPOSED] TLS SNI goldeneggnovato.com with Windows WinHTTP JA3 (LegionLoader C2)"; flow:established,to_server; tls.sni; content:"goldeneggnovato.com"; endswith; nocase; ja3.hash; content:"a0e9f5d64349fb13191bc781f81f42e1"; classtype:trojan-activity; metadata:case CASE-2026-12-19-CLICKFIX-FRAMEXTV, mitre_attack T1071.001, status proposed; sid:900121904; rev:1;)
+
+# 5. Proposed Suricata Rule: DNS / TLS SNI for ClickFix Fake Cloudflare Lure & XOR TDS Domains
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"[PROPOSED] ClickFix Fake Cloudflare Lure Domain (otakumediaconsult.bond)"; flow:established,to_server; tls.sni; content:"otakumediaconsult.bond"; endswith; nocase; classtype:social-engineering; metadata:case CASE-2026-12-19-CLICKFIX-FRAMEXTV, mitre_attack T1204.004, status proposed; sid:900121905; rev:1;)
+
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"[PROPOSED] ClickFix JS XOR TDS Domain (mangatrafficpro.pics)"; flow:established,to_server; tls.sni; content:"mangatrafficpro.pics"; endswith; nocase; classtype:trojan-activity; metadata:case CASE-2026-12-19-CLICKFIX-FRAMEXTV, mitre_attack T1189, status proposed; sid:900121906; rev:1;)
+
+# 6. Proposed Snort 3 Equivalent (LegionLoader C2 POST /nfront.php with Hardcoded Vivaldi UA)
+# alert http $HOME_NET any -> $EXTERNAL_NET any ( msg:"[PROPOSED-SNORT3] LegionLoader C2 POST /nfront.php with Vivaldi 5.3 UA"; flow:to_server,established; http_method; content:"POST"; http_uri; content:"/nfront.php"; http_header:field user-agent; content:"Vivaldi/5.3.2679.68"; classtype:trojan-activity; sid:900121910; rev:1; )

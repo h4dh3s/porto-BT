@@ -1,0 +1,455 @@
+---
+import Base from '../../layouts/Base.astro';
+import SearchPalette from '../../components/SearchPalette.astro';
+import { listedCases } from '../../data/cases';
+import { withBase } from '../../utils/url';
+import type { Domain, Track } from '../../data/specializations';
+
+const base = import.meta.env.BASE_URL;
+
+const tracks: { key: 'all' | Track; label: string; count: number }[] = [
+  { key: 'all', label: 'All Tracks', count: listedCases.length },
+  { key: 'research', label: 'IR & Threat Research', count: listedCases.filter((c) => c.track === 'research').length },
+  { key: 'labs', label: 'Blue Team & Cloud Labs', count: listedCases.filter((c) => c.track === 'labs').length },
+  { key: 'ctf', label: 'CTF & RE Compendiums', count: listedCases.filter((c) => c.track === 'ctf').length },
+  { key: 'audit', label: 'Smart Contract Security', count: listedCases.filter((c) => c.track === 'audit').length },
+];
+
+const domainOptions: { key: 'all' | Domain; label: string }[] = [
+  { key: 'all', label: 'All Domains' },
+  { key: 'dfir', label: 'DFIR' },
+  { key: 'malware', label: 'Malware RE' },
+  { key: 'detection', label: 'Detection' },
+  { key: 'hunt', label: 'Threat Hunt' },
+  { key: 'soc', label: 'SOC' },
+  { key: 'cloud', label: 'Cloud' },
+  { key: 'audit', label: 'Audit' },
+];
+
+function domainCount(d: 'all' | Domain) {
+  if (d === 'all') return listedCases.length;
+  return listedCases.filter((c) => c.domains.includes(d)).length;
+}
+---
+
+<Base
+  title={`Case Archive (${listedCases.length}) — h4dh3s`}
+  description="Full searchable archive of threat research, DFIR case studies, spoiler-free HTB Sherlock methodology briefs, CTF/RE compendiums, and smart contract audits."
+>
+  <section class="container archive-page">
+    <a href={base} class="kicker" style="display:inline-block;margin-bottom:16px">← Back to Portfolio</a>
+
+    <header class="section-head">
+      <p class="kicker">Evidence Archive · {listedCases.length} cataloged entries</p>
+      <h1>Case Files, Labs &amp; Research Archive</h1>
+      <p class="lede">
+        Separated cleanly by track so hiring managers and peers can distinguish threat research
+        from lab exercises, CTF compendiums, and Web3 security audits. All HTB Sherlocks are
+        strictly spoiler-free methodology briefs.
+      </p>
+    </header>
+
+    <div class="archive-controls">
+      <div class="track-tabs" role="tablist" aria-label="Filter by track">
+        {tracks.map((t, i) => (
+          <button
+            type="button"
+            class={`track-btn ${i === 0 ? 'is-active' : ''}`}
+            data-track={t.key}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {t.label} <span class="count">({t.count})</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="domain-row">
+        <div class="domain-pills" role="group" aria-label="Filter by technical domain">
+          {domainOptions.map((d, i) => (
+            <button
+              type="button"
+              class={`filter-btn ${i === 0 ? 'is-active' : ''}`}
+              data-domain={d.key}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {d.label} ({domainCount(d.key)})
+            </button>
+          ))}
+        </div>
+        <SearchPalette />
+      </div>
+    </div>
+
+    <p class="meta-label archive-status" id="archiveStatus">
+      Showing {listedCases.length} of {listedCases.length} reports
+    </p>
+
+    <div class="cases-grid" id="archiveGrid">
+      {listedCases.map((c) => (
+        <article
+          class="card case"
+          id={`case-${c.id}`}
+          data-track={c.track}
+          data-domains={c.domains.join(',')}
+        >
+          <div class="case__head">
+            <div class="case__badges">
+              <span class={`pill ${c.spoilerFree ? 'pill--lab' : 'pill--source'}`}>{c.sourceLabel}</span>
+              <time class="meta-label case__date">{c.date}</time>
+            </div>
+            <h2 class="case__title">
+              <a href={`${base}cases/${c.id}/`} aria-label={`Open ${c.codename.replace(/,/g, '')} case file`}>
+                {c.codename} →
+              </a>
+            </h2>
+          </div>
+          <p class="case__summary">{c.summary}</p>
+          <dl class="case__meta">
+            <div><dt>Role</dt><dd>{c.role}</dd></div>
+            <div><dt>Outcome</dt><dd>{c.outcomeMetric}</dd></div>
+            <div>
+              <dt>{c.track === 'audit' ? 'CWE' : 'ATT&CK'}</dt>
+              <dd class="case__techs">
+                {c.techniques.map((t) => (
+                  <span class="pill" title={`${t.attackId} — ${t.name}`}>{t.attackId}</span>
+                ))}
+              </dd>
+            </div>
+          </dl>
+          <footer class="case__links">
+            <a href={`${base}cases/${c.id}/`} style="font-weight:600">Read report →</a>
+            {c.links.length > 0 ? (
+              c.links.map((l) =>
+                l.url ? (
+                  <a href={withBase(l.url, base)} rel={l.url.startsWith('http') ? 'noopener' : undefined} target={l.url.startsWith('http') ? '_blank' : undefined}>
+                    {l.kind === 'repo' ? '[repo]' : '[doc]'} {l.label}
+                  </a>
+                ) : null,
+              )
+            ) : (
+              <span class="case__note">Summary &amp; methodology report</span>
+            )}
+          </footer>
+        </article>
+      ))}
+    </div>
+
+    <div class="archive-more" id="archiveMoreWrap">
+      <button type="button" class="btn" id="showMoreBtn">Show All Reports</button>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .archive-page {
+    padding-block: clamp(32px, 6vw, 72px) 96px;
+  }
+
+  .section-head {
+    margin-bottom: 32px;
+  }
+
+  .archive-controls {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .track-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .track-btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  .track-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .track-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .domain-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .domain-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .filter-btn.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .archive-status {
+    margin-bottom: 20px;
+  }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .case {
+    min-width: 0;
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .case.hidden {
+    display: none;
+  }
+
+  .case__head {
+    display: grid;
+    gap: 10px;
+  }
+
+  .case__badges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .pill--source {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-tint);
+  }
+
+  .pill--lab {
+    border-color: var(--ink-soft);
+    color: var(--ink-soft);
+  }
+
+  .case__date {
+    margin: 0;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .case__title {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 21px);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.3;
+    text-shadow: none;
+  }
+
+  .case__title a {
+    color: var(--ink);
+  }
+
+  .case__title a:hover {
+    color: var(--accent);
+  }
+
+  .case__summary {
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: break-word;
+  }
+
+  .case__meta {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .case__meta > div {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+  }
+
+  .case__meta dt {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 3px;
+  }
+
+  .case__meta dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .case__techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .case__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    font-size: 13px;
+    align-items: center;
+  }
+
+  .case__note {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .archive-more {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .archive-more.hidden {
+    display: none;
+  }
+
+  @media (max-width: 800px) {
+    .cases-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .case__meta > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>
+
+<script>
+  const PAGE_SIZE = 12;
+  const trackBtns = document.querySelectorAll<HTMLButtonElement>('.track-btn');
+  const domainBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#archiveGrid .case'));
+  const statusEl = document.getElementById('archiveStatus');
+  const moreWrap = document.getElementById('archiveMoreWrap');
+  const moreBtn = document.getElementById('showMoreBtn');
+
+  const params = new URLSearchParams(window.location.search);
+  let activeTrack = params.get('track') || 'all';
+  let activeDomain = params.get('domain') || 'all';
+  let showAll = activeTrack !== 'all' || activeDomain !== 'all';
+
+  function applyFilters() {
+    trackBtns.forEach((b) => {
+      const match = b.dataset.track === activeTrack;
+      b.classList.toggle('is-active', match);
+      b.setAttribute('aria-pressed', String(match));
+    });
+    domainBtns.forEach((b) => {
+      const match = b.dataset.domain === activeDomain;
+      b.classList.toggle('is-active', match);
+      b.setAttribute('aria-pressed', String(match));
+    });
+
+    const matched = cards.filter((card) => {
+      const tOk = activeTrack === 'all' || card.dataset.track === activeTrack;
+      const doms = (card.dataset.domains || '').split(',');
+      const dOk = activeDomain === 'all' || doms.includes(activeDomain);
+      return tOk && dOk;
+    });
+
+    const limit = showAll ? matched.length : PAGE_SIZE;
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const idx = matched.indexOf(card);
+      const visible = idx !== -1 && idx < limit;
+      card.classList.toggle('hidden', !visible);
+      if (visible) visibleCount++;
+    });
+
+    if (statusEl) {
+      statusEl.textContent = `Showing ${visibleCount} of ${matched.length} matching reports (${cards.length} total cataloged)`;
+    }
+    if (moreWrap && moreBtn) {
+      const hasMore = matched.length > limit;
+      moreWrap.classList.toggle('hidden', !hasMore);
+      if (hasMore) {
+        moreBtn.textContent = `Show All ${matched.length} Matching Reports`;
+      }
+    }
+  }
+
+  trackBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTrack = btn.dataset.track || 'all';
+      showAll = activeTrack !== 'all' || activeDomain !== 'all';
+      applyFilters();
+    });
+  });
+
+  domainBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDomain = btn.dataset.domain || 'all';
+      showAll = activeTrack !== 'all' || activeDomain !== 'all';
+      applyFilters();
+    });
+  });
+
+  moreBtn?.addEventListener('click', () => {
+    showAll = true;
+    applyFilters();
+  });
+
+  applyFilters();
+</script>

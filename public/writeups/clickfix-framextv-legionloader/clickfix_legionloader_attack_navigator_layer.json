@@ -1,0 +1,187 @@
+{
+  "name": "ClickFix (framextv.app) -> LegionLoader (Validated Observed Only)",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Case CASE-2026-12-19-CLICKFIX-FRAMEXTV. Exclusively includes directly observed and validated techniques. Speculative and static-only capabilities (T1547.001, T1562.001, T1055.012, T1555.003, T1218.007) are intentionally excluded from this confirmed layer.",
+  "filters": {
+    "platforms": [
+      "Windows"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1189",
+      "tactic": "initial-access",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-01/EVD-02: Ad-Maven popunder TDS on framextv.app redirecting through 4 hops to ClickFix lure.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1204.004",
+      "tactic": "execution",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-03/EVD-05: Fake Cloudflare Turnstile page hijacks clipboard with 222-byte CMD command.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1059.003",
+      "tactic": "execution",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-05: cmd.exe (PID 4396) executing variable-obfuscated curl & for /f loop.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-05/EVD-06: powershell.exe (PID 644) -w h -nop -ep bypass -File J68.ps1 + CreateDelegate ScriptBlock.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1027.010",
+      "tactic": "defense-evasion",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-05/EVD-06: CMD variable slicing (%w%%s%), decimal IP 1578783670, 16-word nibble PS, negative int arrays.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1027.004",
+      "tactic": "defense-evasion",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-07/EVD-08: PowerShell Add-Type spawning csc.exe (996) -> cvtres.exe (6480) to compile 0vuvzfdl.dll.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1027.001",
+      "tactic": "defense-evasion",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-10: Stage-4 MinGW crypter 7.7 MB bloated .text section stalling automated analyzers.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1027.002",
+      "tactic": "defense-evasion",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-10: Nested AES-256-CBC, 32-round XTEA, Threadpool crypter, CryptoAPI AES-256 + byte reversal.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1140",
+      "tactic": "defense-evasion",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-06/EVD-10/EVD-11: Multi-layer runtime decoding/decryption across Stages 1-6.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1620",
+      "tactic": "defense-evasion",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-06/EVD-10: VirtualAlloc/VirtualProtect/CreateThread (Stage-2), PIC XTEA (Stage-3), reflective PE loader (Stage-5).",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1564.003",
+      "tactic": "defense-evasion",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-04/EVD-06: Hidden PowerShell console (-w h + ShowWindow(0)) masked by WPF CloudTrust Auth decoy.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1497.001",
+      "tactic": "defense-evasion",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-07: Stage-5 anti-VM queried HKLM\\...\\PCI\\VEN_15AD&DEV_0405...\\HardwareID and exited 0.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1036.005",
+      "tactic": "defense-evasion",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-03/EVD-04/EVD-10: Fake Cloudflare UI, CloudTrust Auth WPF GUI, Stage-4 spoofed Routine Viewer Pro metadata.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-11: Decrypted live Stage-6 C2 JSON beacon proved OS build discovery (\"44EFF14D\": \"Windows 10.0.19045\").",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-05/EVD-07: curl.exe fetching tak.txt/J68.ps1 and powershell.exe fetching trjtr.bba from 94.26.83.182.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-09: Stage-6 HTTPS POST /nfront.php to goldeneggnovato.com with hardcoded Vivaldi 5.3 UA.",
+      "enabled": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1573.001",
+      "tactic": "command-and-control",
+      "color": "#b91c1c",
+      "comment": "[Confidence: High] EVD-09/EVD-11: Stage-6 C2 JSON check-in encrypted via RC4 (0x140037ca0, 31-byte key @ 0x140076490).",
+      "enabled": true,
+      "score": 100
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#b91c1c"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Directly Observed & Validated (High Confidence)",
+      "color": "#b91c1c"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Case ID",
+      "value": "CASE-2026-12-19-CLICKFIX-FRAMEXTV"
+    },
+    {
+      "name": "Attribution",
+      "value": "LegionLoader (Satacom / CurlyGate) - Unknown Adversary"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#1e293b"
+}

@@ -1,0 +1,73 @@
+---
+import { profile } from '../data/profile';
+import { detectionRules, huntPlaybooks } from '../data/detections';
+
+const base = import.meta.env.BASE_URL;
+const repoUrl = 'https://github.com/h4dh3s/porto-BT';
+---
+
+<section class="section artifact-section" id="artifacts">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="kicker">Artifacts — what ships, not what’s promised</p>
+      <h2>Detections, decryptors and reports worth keeping</h2>
+      <p class="lede">
+        Selected investigations above ship with reproducible artifacts in this repository — Sigma
+        and YARA rules, static config extractors, and technical compendiums.
+      </p>
+    </header>
+
+    <div class="artifact-grid reveal">
+      <article class="artifact-card">
+        <p class="artifact-vol">Vol. I — Detection &amp; Hunting</p>
+        <h3>Sigma, YARA &amp; KQL/SPL</h3>
+        <p>{detectionRules.length} Sigma &amp; YARA packs (including ClickFix/LegionLoader tested at 0/4,102 System32 FP &amp; XLoader at 0/8,663 goodware FP) plus {huntPlaybooks.length} KQL &amp; Splunk SPL threat-hunting playbooks.</p>
+        <div class="artifact-links">
+          <a href={`${base}detections/`}>DETECTIONS &amp; HUNTS →</a>
+          <a href={`${base}cases/cf-clickfix-framextv-legionloader/`}>CLICKFIX →</a>
+          <a href={`${base}cases/cf-xloader-invoice-2026/`}>XLOADER →</a>
+        </div>
+      </article>
+      <article class="artifact-card artifact-card--accent">
+        <p class="artifact-vol">Vol. II — Decryptors &amp; Solvers</p>
+        <h3>Static Extractors — Python</h3>
+        <p>Standalone static unpackers &amp; decryptors for ClickFix 7-stage LegionLoader (RC4/Feistel/ABE), XLoader xrc4 C2 configs, and FLARE-On 12 &amp; 13 binary/WASM/V8 challenges.</p>
+        <div class="artifact-links">
+          <a href={`${repoUrl}/tree/main/public/writeups/flare-on12`} target="_blank" rel="noopener">SOLVERS →</a>
+          <a href={`${base}cases/cf-flareon13-compendium/`}>FLARE-ON →</a>
+        </div>
+      </article>
+      <article class="artifact-card">
+        <p class="artifact-vol">Vol. III — Field &amp; Cloud Reports</p>
+        <h3>Forensic &amp; CSPM Playbooks</h3>
+        <p>Linux LiME memory forensics, GCP snapshot Auto-IR &amp; Checkov remediation, and Purple Team Midnight Eclipse behavioral playbooks.</p>
+        <div class="artifact-links">
+          <a href={`${repoUrl}/tree/main/public/writeups/gcp-security-lab`} target="_blank" rel="noopener">PLAYBOOKS →</a>
+          <a href={`${base}cases/cf-gcp-cloud-sec-lab/`}>REPORT →</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="artifact-note">
+      Clone the artifacts: <code>git clone {repoUrl}.git</code> · all public artifacts MIT-licensed · <a href={`mailto:${profile.email}`}>request additional details via email</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .artifact-section { background: var(--surface); border-top: 1px solid var(--line); }
+  .section-head { margin-bottom: 36px; }
+  .artifact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .artifact-card { border: 1px solid var(--line); background: var(--bg); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; border-radius: 12px; }
+  .artifact-card--accent { border-left: 3px solid var(--accent); background: var(--accent-tint); }
+  .artifact-vol { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0; }
+  .artifact-card h3 { font-family: var(--serif); font-size: 19px; margin: 0; text-transform: none; letter-spacing: 0; text-shadow: none; }
+  .artifact-card p { font-size: 13px; color: var(--muted); margin: 0; flex: 1; }
+  .artifact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .artifact-links a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--accent); border: 1px solid var(--accent); padding: 6px 10px; border-radius: 8px; text-decoration: none; }
+  .artifact-links a:hover { background: var(--accent); color: var(--bg); }
+  .artifact-note { margin-top: 16px; font-family: var(--mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; word-break: break-word; line-height: 1.65; }
+  .artifact-note code { background: var(--bg); border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; word-break: break-word; }
+  @media (max-width: 900px) { .artifact-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 640px) { .artifact-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,206 @@
+---
+import { cases } from '../data/cases';
+---
+
+<button class="search-trigger" id="searchTrigger" type="button" aria-label="Search cases (Ctrl+K)">
+  <span class="search-trigger__kbd" aria-hidden="true">⌘K</span> Search cases
+</button>
+
+<div class="palette-overlay" id="palette" aria-hidden="true">
+  <div class="palette-backdrop" id="paletteBackdrop"></div>
+  <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Search cases">
+    <div class="palette-search">
+      <span class="palette-icon" aria-hidden="true">/</span>
+      <input id="paletteInput" type="search" placeholder="Search title, track, ATT&CK / CWE, tool…" autocomplete="off" />
+      <button id="paletteClose" type="button" aria-label="Close">ESC</button>
+    </div>
+    <ul class="palette-results" id="paletteResults" role="listbox"></ul>
+    <div class="palette-foot">
+      <span><kbd>↑↓</kbd> navigate · <kbd>Enter</kbd> open · <kbd>ESC</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .search-trigger {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border: 1px solid var(--rule-soft);
+    background: var(--bg-surface);
+    color: var(--ink-soft);
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .search-trigger:hover { border-color: var(--blueprint); color: var(--blueprint); }
+  .search-trigger__kbd {
+    border: 1px solid var(--rule-soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 11px;
+    background: var(--bg);
+  }
+  @media (max-width: 768px), (hover: none) {
+    .search-trigger__kbd { display: none; }
+    .palette-foot { display: none; }
+  }
+
+  .palette-overlay { position:fixed; inset:0; z-index:100; display:none; }
+  .palette-overlay.open { display:flex; align-items:flex-start; justify-content:center; padding:clamp(16px, 8vh, 80px) 12px 16px; }
+  .palette-backdrop { position:absolute; inset:0; background:rgba(0,0,0,0.62); backdrop-filter: blur(3px); }
+  .palette-panel { position:relative; width:100%; max-width:660px; background:var(--bg); border:1px solid var(--rule); border-radius:14px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.45); max-height:82dvh; display:flex; flex-direction:column; }
+  .palette-search { display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--rule-soft); }
+  .palette-icon { font-family:var(--font-mono); font-size:14px; color:var(--blueprint); font-weight:700; }
+  .palette-search input { flex:1; min-width:0; border:none; outline:none; font-family:var(--font-mono); font-size:15px; background:transparent; color:var(--ink); }
+  .palette-search button { font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); border:1px solid var(--rule-soft); background:var(--bg-surface); padding:6px 10px; border-radius:6px; cursor:pointer; }
+  .palette-results { list-style:none; margin:0; padding:6px 0; overflow-y:auto; max-height:54vh; }
+
+  :global(.palette-item) {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    padding:10px 16px;
+    cursor:pointer;
+    border-left:3px solid transparent;
+    border-bottom:1px solid var(--rule-soft);
+  }
+  :global(.palette-item:last-child) { border-bottom:none; }
+  :global(.palette-item:hover), :global(.palette-item.active) { background:var(--blueprint-tint); border-left-color:var(--blueprint); }
+  :global(.palette-item__top) { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  :global(.palette-item strong) { font-family:var(--font-body); font-size:14px; font-weight:600; color:var(--ink); line-height:1.35; }
+  :global(.palette-item__badge) { font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--blueprint); flex-shrink:0; }
+  :global(.palette-item span.palette-item__desc) { font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); line-height:1.4; white-space:normal; }
+  .palette-foot { padding:8px 14px; border-top:1px solid var(--rule-soft); font-family:var(--font-mono); font-size:11px; color:var(--ink-mute); display:flex; gap:12px; }
+  .palette-foot kbd { border:1px solid var(--rule-soft); padding:1px 4px; border-radius:4px; background:var(--bg-surface); }
+</style>
+
+<script>
+  const cases = JSON.parse(document.getElementById('cases-data')?.textContent || '[]');
+  const trigger = document.getElementById('searchTrigger');
+  const overlay = document.getElementById('palette');
+  const input = document.getElementById('paletteInput') as HTMLInputElement | null;
+  const results = document.getElementById('paletteResults');
+  const closeBtn = document.getElementById('paletteClose');
+  const backdrop = document.getElementById('paletteBackdrop');
+  let activeIdx = 0;
+  let filtered: typeof cases = [];
+
+  function esc(str: string) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function truncateWords(str: string, maxLen: number) {
+    if (str.length <= maxLen) return str;
+    const cut = str.slice(0, maxLen);
+    const lastSpace = cut.lastIndexOf(' ');
+    return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut) + '…';
+  }
+
+  function render(list: typeof cases) {
+    if (!results) return;
+    results.innerHTML = '';
+    if (!list.length) {
+      results.innerHTML = '<li class="palette-item"><span class="palette-item__desc">No matches — try a technique ID (T1059, CWE-682), tool, or topic</span></li>';
+      return;
+    }
+    list.forEach((c: any, i: number) => {
+      const li = document.createElement('li');
+      li.className = 'palette-item' + (i === activeIdx ? ' active' : '');
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', String(i === activeIdx));
+      const desc = truncateWords(c.summary || '', 115);
+      const techs = c.techs ? ` · ${esc(c.techs)}` : '';
+      li.innerHTML = `
+        <div class="palette-item__top">
+          <strong>${esc(c.codename)}</strong>
+          <span class="palette-item__badge">${esc(c.sourceLabel || c.track || '')}</span>
+        </div>
+        <span class="palette-item__desc">${esc(desc)}${techs}</span>`;
+      li.addEventListener('click', () => openCase(c.id));
+      results.appendChild(li);
+    });
+  }
+
+  function filter(q: string) {
+    if (!q) return cases.slice(0, 8);
+    const qq = q.toLowerCase();
+    return cases
+      .filter((c: any) =>
+        `${c.codename} ${c.summary} ${c.techs} ${c.sourceLabel} ${c.id}`.toLowerCase().includes(qq),
+      )
+      .slice(0, 10);
+  }
+
+  function openCase(id: string) {
+    const base = import.meta.env.BASE_URL || '/';
+    location.href = `${base}cases/${id}/`;
+  }
+
+  function openPalette() {
+    if (!overlay || !input) return;
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    input.focus();
+    filtered = filter(input.value);
+    activeIdx = 0;
+    render(filtered);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePalette() {
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  trigger?.addEventListener('click', openPalette);
+  closeBtn?.addEventListener('click', closePalette);
+  backdrop?.addEventListener('click', closePalette);
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      overlay?.classList.contains('open') ? closePalette() : openPalette();
+    }
+    if (!overlay?.classList.contains('open')) return;
+    if (e.key === 'Escape') closePalette();
+    if (e.key === 'ArrowDown' && filtered.length) {
+      activeIdx = (activeIdx + 1) % filtered.length;
+      render(filtered);
+      e.preventDefault();
+    }
+    if (e.key === 'ArrowUp' && filtered.length) {
+      activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+      render(filtered);
+      e.preventDefault();
+    }
+    if (e.key === 'Enter' && filtered[activeIdx]) {
+      openCase(filtered[activeIdx].id);
+    }
+  });
+  input?.addEventListener('input', () => {
+    filtered = filter(input.value);
+    activeIdx = 0;
+    render(filtered);
+  });
+</script>
+
+<script
+  id="cases-data"
+  type="application/json"
+  set:html={JSON.stringify(
+    cases.map((c) => ({
+      id: c.id,
+      codename: c.codename,
+      track: c.track,
+      sourceLabel: c.sourceLabel,
+      summary: c.summary,
+      techs: c.techniques.map((t) => t.attackId).join(' '),
+    })),
+  )}
+></script>

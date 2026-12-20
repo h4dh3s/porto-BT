@@ -1,0 +1,154 @@
+---
+import { specializations } from '../data/specializations';
+
+const base = import.meta.env.BASE_URL;
+const coreSpecs = specializations.filter((s) => !s.secondary);
+const secondarySpecs = specializations.filter((s) => s.secondary);
+---
+
+<section class="section container" id="specializations">
+  <header class="section-head reveal">
+    <p class="kicker">Capabilities · Core Blue Team</p>
+    <h2>Six operational disciplines, backed by artifacts</h2>
+    <p class="lede">
+      Each capability links directly to documented research, lab exercises, or reproducible
+      tooling in the case archive.
+    </p>
+  </header>
+
+  <div class="spec-grid">
+    {coreSpecs.map((s) => (
+      <article class="card reveal" id={s.id}>
+        <p class="kicker">{s.kicker}</p>
+        <h3 class="card__title">{s.title}</h3>
+        <p class="card__blurb">{s.blurb}</p>
+        <ul class="card__tools" role="list">
+          {s.tools.map((t) => <li class="pill">{t}</li>)}
+        </ul>
+        <div class="card__actions">
+          <a class="card__link" href={`${base}cases/${s.caseRef}/`}>Read sample report →</a>
+          <a class="card__link card__link--sub" href={`${base}cases/?domain=${s.id}`}>Filter domain</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  {secondarySpecs.map((s) => (
+    <aside class="secondary-track reveal" id={s.id} aria-label="Additional discipline">
+      <div class="secondary-track__body">
+        <p class="kicker">{s.kicker}</p>
+        <h3 class="card__title">{s.title}</h3>
+        <p class="card__blurb">{s.blurb}</p>
+        <ul class="card__tools" role="list">
+          {s.tools.map((t) => <li class="pill">{t}</li>)}
+        </ul>
+      </div>
+      <div class="secondary-track__cta">
+        <a class="btn" href={`${base}cases/?track=audit`}>View Audit Track →</a>
+      </div>
+    </aside>
+  ))}
+</section>
+
+<style>
+  .section-head {
+    margin-bottom: 40px;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    transition: transform 140ms ease, border-color 140ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .card__title {
+    font-size: 22px;
+  }
+
+  .card__blurb {
+    color: var(--muted);
+    font-size: 14px;
+    flex-grow: 1;
+  }
+
+  .card__tools {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .card__link {
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .card__link--sub {
+    color: var(--muted);
+  }
+
+  .secondary-track {
+    margin-top: 24px;
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px dashed var(--rule);
+    border-radius: 14px;
+    background: var(--bg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .secondary-track__body {
+    flex: 1 1 420px;
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .secondary-track__cta {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 960px) {
+    .spec-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .spec-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

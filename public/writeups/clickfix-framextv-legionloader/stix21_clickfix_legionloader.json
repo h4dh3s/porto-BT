@@ -1,0 +1,1613 @@
+{
+  "type": "bundle",
+  "id": "bundle--b9eaf7d5-1b4d-5d83-a25d-88d67f589fe2",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "Sentinel-0x DFIR & Adversary Emulation Lab",
+      "identity_class": "organization"
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "LegionLoader",
+      "aliases": [
+        "Satacom",
+        "CurlyGate"
+      ],
+      "description": "Modular Windows x64 loader delivered via 6-stage ClickFix malvertising chain from framextv.app. Uses RC4 C2 encryption (/nfront.php, /nback.php), hardcoded Vivaldi 5.3.2679.68 UA, and embeds a 48-round Feistel-encrypted Chrome App-Bound Encryption (ABE) IElevator COM bypass shellcode.",
+      "malware_types": [
+        "loader",
+        "trojan",
+        "spyware"
+      ],
+      "is_family": true,
+      "first_seen": "2026-12-14T21:46:41.000Z",
+      "capabilities": [
+        "communicates-with-c2",
+        "degrades-security-software",
+        "evades-av",
+        "injects-into-process",
+        "steals-authentication-credentials"
+      ]
+    },
+    {
+      "type": "campaign",
+      "spec_version": "2.1",
+      "id": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "ClickFix Fake Cloudflare Campaign via framextv.app (Dec 2026)",
+      "description": "Ad-Maven popunder TDS on framextv.app redirecting Windows users to a fake Cloudflare Turnstile clipboard-hijack ClickFix page delivering a 6-stage LegionLoader chain.",
+      "first_seen": "2026-12-18T08:20:33.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--89a23bb7-ec27-5fee-b520-4c6d2458175f",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--236fd05c-7986-51a5-9154-d921f361095e",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: 81891437132876c01de82ec2ee8a8b2fc23ea402639644cb16e664a59aa1e772",
+      "description": "lzcod_1736074.js (451481 B) - Ad-Maven site popunder TDS [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '81891437132876c01de82ec2ee8a8b2fc23ea402639644cb16e664a59aa1e772']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "observed",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--da07bf57-f827-54d3-a5f5-2fc16989b33f",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--236fd05c-7986-51a5-9154-d921f361095e",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--afa00799-5299-5e22-9739-0d140e134850",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: abccd644bd029e7381f329cf5aa99e0397903ee792bb0dc76e103e6fa50a135b",
+      "description": "lzcod_1736075.js (210262 B) - Ad-Maven embed popunder TDS [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'abccd644bd029e7381f329cf5aa99e0397903ee792bb0dc76e103e6fa50a135b']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "observed",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--04038b22-a2e0-5828-93a6-0afe71ddeead",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--afa00799-5299-5e22-9739-0d140e134850",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4a77c8fc-bfc6-5d80-944a-b66f5cbf1c53",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: e5b1eb9c0ecbf7dad633118e38eb6b4c48304e1cb8228d3f43ae9e38eb358f16",
+      "description": "tak.txt (49 B) - Stage-1a CMD launcher command [source=observed, mitre=T1059.003]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'e5b1eb9c0ecbf7dad633118e38eb6b4c48304e1cb8228d3f43ae9e38eb358f16']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1059.003",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--754ad3d3-a0b3-5883-964d-9a47c455205a",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4a77c8fc-bfc6-5d80-944a-b66f5cbf1c53",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1be7d8fc-8641-53a4-88fd-b457d32103af",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: bc9b92728a4afc61360c2b36eef1b04c003ddd4f7ebe2020ba77ee4feac1c9b6",
+      "description": "J68.ps1 (592016 B) - Stage-1b 16-word dictionary nibble PowerShell loader [source=observed, mitre=T1059.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'bc9b92728a4afc61360c2b36eef1b04c003ddd4f7ebe2020ba77ee4feac1c9b6']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1059.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3a200344-2a08-50a0-9b69-65ae833cedf1",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1be7d8fc-8641-53a4-88fd-b457d32103af",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--fee9a014-3be9-5bf1-bb5f-e45fe5301566",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: 4a74a0bac6425b478b41dbc7c51cc3a2771622b5cd974619624e4663306806ec",
+      "description": "stage2_decoded.ps1 (24844 B) - Stage-2 WPF CloudTrust Auth decoy & AES-256-CBC loader [source=observed, mitre=T1059.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '4a74a0bac6425b478b41dbc7c51cc3a2771622b5cd974619624e4663306806ec']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1059.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--af57d4ab-403e-53a2-ab74-a269917aeef5",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--fee9a014-3be9-5bf1-bb5f-e45fe5301566",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f89b84e2-c002-593c-97b0-f4514b8234d8",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: 477e29c0b40f67150fd75711c3d652d07f4f11f0bba7577fee609072cfa4d02b",
+      "description": "trjtr.bba (8327792 B) - Stage-3 AES-256-CBC encrypted payload blob [source=observed, mitre=T1105]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '477e29c0b40f67150fd75711c3d652d07f4f11f0bba7577fee609072cfa4d02b']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1105",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3a6567d6-94fb-5846-86d2-a7507f821641",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f89b84e2-c002-593c-97b0-f4514b8234d8",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--737734cf-41ff-5c3e-b37b-646030f861d0",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: ce83e829305055ae763a68a3c67efd3b6ffd091fd4900b927b60853bf9dc8c78",
+      "description": "stage3_decrypted.bin (8327760 B) - Stage-3 x64 PIC CRC32/XTEA reflective loader [source=observed, mitre=T1620]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'ce83e829305055ae763a68a3c67efd3b6ffd091fd4900b927b60853bf9dc8c78']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1620",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fea949f9-4eea-53de-8561-f423df74f6c6",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--737734cf-41ff-5c3e-b37b-646030f861d0",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0bf97ab4-249c-5af3-bc4f-6da0be9621a6",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: fd0590cd5e1c3b206e93e739c258dd7bcd5a9606f2bce958d67e586c46d9111d",
+      "description": "stage4_unpacked.exe (8324096 B) - Stage-4 MinGW bloated Threadpool crypter (Routine Viewer Pro) [source=observed, mitre=T1027.002]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'fd0590cd5e1c3b206e93e739c258dd7bcd5a9606f2bce958d67e586c46d9111d']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1027.002",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b0b50beb-f1b8-5e27-8f00-d5247471f40f",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0bf97ab4-249c-5af3-bc4f-6da0be9621a6",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1efe343b-7ca1-5cef-9357-800b8cb4ae8d",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: b4019f735ab09c50ed1f6d9998bd5c4b41700bd9cd19e168efc35c56a0b0943b",
+      "description": "stage5_rdx_0x24b85d60000_entryOff_0x0.bin (569344 B) - Stage-5 VMware Anti-VM + CryptoAPI AES-256 + byte-reversal shellcode [source=observed, mitre=T1497.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'b4019f735ab09c50ed1f6d9998bd5c4b41700bd9cd19e168efc35c56a0b0943b']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1497.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--485285c7-89f6-5a32-a239-ae29e89c66d9",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1efe343b-7ca1-5cef-9357-800b8cb4ae8d",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4c89758c-684a-5245-ab44-38a51edb6395",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: 63256d30bae07111b89ce4f97479f39ead4cb7911cd0ff836b770f247f33ec07",
+      "description": "stage6_final_malware.exe (500736 B) - Stage-6 LegionLoader / Satacom / CurlyGate PE64 [source=observed, mitre=T1071.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '63256d30bae07111b89ce4f97479f39ead4cb7911cd0ff836b770f247f33ec07']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1071.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b88e09bb-30f1-5879-99e3-00fb0427e76f",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4c89758c-684a-5245-ab44-38a51edb6395",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--aaa88c0b-a3fa-5ce2-aea3-61a204301851",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_sha256: c318d3e2460fe620db1b618a50067336ec5af3657f3e15fe6b07654cfaed236d",
+      "description": "stage7_chrome_abe_shellcode.bin (6640 B) - Embedded Chrome App-Bound Encryption IElevator COM bypass shellcode [source=observed, mitre=T1555.003]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'c318d3e2460fe620db1b618a50067336ec5af3657f3e15fe6b07654cfaed236d']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1555.003",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7c26f8c5-f41f-57f8-bd9a-660d2816d2b4",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--aaa88c0b-a3fa-5ce2-aea3-61a204301851",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1eb82a08-92f3-58a5-be5c-56c4ee49dba1",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_md5: 11314b5d5ca4d22a06705a7151c3a5d2",
+      "description": "stage3_decrypted.bin MD5 [source=observed, mitre=T1620]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '11314b5d5ca4d22a06705a7151c3a5d2']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1620",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--27fd7162-32e3-5f64-b3cf-7d0b48f40263",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1eb82a08-92f3-58a5-be5c-56c4ee49dba1",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--52a688ca-8301-595e-b003-a7c8b4418a22",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_md5: 0b17706063643e753ef107f5aec4ab74",
+      "description": "stage4_unpacked.exe MD5 [source=observed, mitre=T1027.002]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '0b17706063643e753ef107f5aec4ab74']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1027.002",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fc488126-8451-53a4-9df4-a067f2450c64",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--52a688ca-8301-595e-b003-a7c8b4418a22",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c8101fae-5f67-5783-b2d7-8ba2a769d256",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_md5: ab7d24c7907a6aa7ae997372cb4968a9",
+      "description": "stage5_rdx_0x24b85d60000_entryOff_0x0.bin MD5 [source=observed, mitre=T1497.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = 'ab7d24c7907a6aa7ae997372cb4968a9']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1497.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--19bf2d41-3279-54b7-989d-a5d5d541a2b2",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c8101fae-5f67-5783-b2d7-8ba2a769d256",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--128ef822-d094-53ae-bdba-3d95e24f599a",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "file_md5: bd425a2766a72c154303deee2453c29f",
+      "description": "stage6_final_malware.exe (LegionLoader) MD5 [source=observed, mitre=T1071.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = 'bd425a2766a72c154303deee2453c29f']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1071.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bfed6414-060b-5668-9542-550f8d394a97",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--128ef822-d094-53ae-bdba-3d95e24f599a",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8b56d17f-dffd-5d8f-8c7e-1ae48ddcf84d",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: goldeneggnovato.com",
+      "description": "Stage-6 LegionLoader active C2 domain (POST /nfront.php, /nback.php) [source=observed, mitre=T1071.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'goldeneggnovato.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1071.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e1157154-1afd-52fd-bf64-c930b5ebd478",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8b56d17f-dffd-5d8f-8c7e-1ae48ddcf84d",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--fa7eac4d-7460-5dcc-a2d0-f27c2ddb9bc2",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: 8v1mow.otakumediaconsult.bond",
+      "description": "ClickFix fake Cloudflare Turnstile lure & clipboard hijacker [source=observed, mitre=T1204.004]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = '8v1mow.otakumediaconsult.bond']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1204.004",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--97489df0-5b68-51a4-a2db-d65d3ad5f63b",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--fa7eac4d-7460-5dcc-a2d0-f27c2ddb9bc2",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--fedaf560-249e-550f-b6ba-e8f03a0f5203",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: otakumediaconsult.bond",
+      "description": "ClickFix lure apex domain [source=observed, mitre=T1204.004]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'otakumediaconsult.bond']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1204.004",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c6c5d64b-7b14-5cb8-9090-0cb14309bfb3",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--fedaf560-249e-550f-b6ba-e8f03a0f5203",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2cbc90b4-add5-5543-96b7-02f1a31e139b",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: mangatrafficpro.pics",
+      "description": "ClickFix JS XOR TDS redirector (/indexindouble.php?flow_id=44) [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'mangatrafficpro.pics']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bbafc7c4-e2ea-55e7-aee7-29ae5651107a",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2cbc90b4-add5-5543-96b7-02f1a31e139b",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2c3f7290-c72f-5c79-9905-3bc151413137",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: tcliktrc.online",
+      "description": "Malvertising HTTP 307 redirector (ad_campaign_id=835207) [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'tcliktrc.online']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b823c6e8-c66d-5403-846c-7327568feb65",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2c3f7290-c72f-5c79-9905-3bc151413137",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--65982e44-5473-5a94-94c0-2548fbeb7c29",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: d3gzvoml0v92ql.cloudfront.net",
+      "description": "ClickFix lure image CDN (/cd4e1f567d2c1978.jpeg) [source=observed, mitre=T1204.004]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'd3gzvoml0v92ql.cloudfront.net']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1204.004",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3f30ef41-9734-5a38-9b1b-df8aeb5fa4fc",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--65982e44-5473-5a94-94c0-2548fbeb7c29",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--153ce255-68b6-581d-9799-3128e3f186cb",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: framextv.app",
+      "description": "Initial streaming site embedding Ad-Maven popunder TDS [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'framextv.app']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--707dc658-2ee1-56a2-82db-6b8f0c650d5f",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--153ce255-68b6-581d-9799-3128e3f186cb",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--337ba916-20e4-5c34-8596-abc27975a7c8",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: framextv.xyz",
+      "description": "Mirror domain redirecting to framextv.app (urlscan.io) [source=threat_intel_enrichment, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'framextv.xyz']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "threat_intel_enrichment",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ce49dff9-267f-537f-b524-bd941213c253",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--337ba916-20e4-5c34-8596-abc27975a7c8",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2fb401fc-86de-5b96-8b1f-ddb331a9bc2d",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: d7oc8z3lu6svo.cloudfront.net",
+      "description": "Ad-Maven popunder script CDN (?lzcod=1736074/1736075) [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'd7oc8z3lu6svo.cloudfront.net']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "observed",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--315cae87-00f2-573e-8be3-d8f3ed9ce9b4",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2fb401fc-86de-5b96-8b1f-ddb331a9bc2d",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--06292daa-815f-5b25-90be-8e1b622e047f",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: werefilledwit.org",
+      "description": "Ad-Maven TDS hop 1 [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'werefilledwit.org']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "observed",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e41ded7c-df34-5a7c-9fd9-1b16a91e802c",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--06292daa-815f-5b25-90be-8e1b622e047f",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--49ee1eb6-dd78-5db8-bf70-4fa05adb1bc9",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: dyetcannotc.org",
+      "description": "Ad-Maven popunder telemetry (/popunder.gif) [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'dyetcannotc.org']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "observed",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fdc51328-df54-5ba4-b069-00f576014668",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--49ee1eb6-dd78-5db8-bf70-4fa05adb1bc9",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5a89ec8a-5a82-5e7d-929b-a32e39aed61e",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: onsukultinpoint.org",
+      "description": "Ad-Maven TDS fingerprinting domain [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'onsukultinpoint.org']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "observed",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--87d17cab-8b5e-5f92-bf43-520829720064",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5a89ec8a-5a82-5e7d-929b-a32e39aed61e",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--53ded190-6a3d-5116-8c7e-58f60016bf1d",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: ukankingwithea.com",
+      "description": "Ad-Maven TDS fingerprinting domain [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'ukankingwithea.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "observed",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fdd36908-bbb8-5204-8f8c-899f8856eec5",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--53ded190-6a3d-5116-8c7e-58f60016bf1d",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--30519968-9552-59bf-b45a-ad2e73692dd2",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "domain: ghabovethec.info",
+      "description": "Ad-Maven TDS fingerprinting domain [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'ghabovethec.info']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "observed",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2042f980-258e-5c4f-975f-0eee37f79392",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--30519968-9552-59bf-b45a-ad2e73692dd2",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0bfcf3a7-b492-5013-ab43-170f7b0be3a1",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "ipv4: 45.155.69.216",
+      "description": "Active A record for LegionLoader C2 goldeneggnovato.com (NL-PSB-HOSTING / Rapid Seedbox, NL) [source=threat_intel_enrichment, mitre=T1071.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '45.155.69.216']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "threat_intel_enrichment",
+        "confidence:high",
+        "mitre:T1071.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--77535b6d-921e-5786-8dc8-cbfc61175895",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0bfcf3a7-b492-5013-ab43-170f7b0be3a1",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d2120fa1-8b59-5595-9af3-f5955d4b17c3",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "ipv4: 94.26.83.182",
+      "description": "Stage-1 & Stage-3 payload server (decimal 1578783670, AS207043 DEDIK SERVICES LIMITED, DE) [source=observed, mitre=T1105]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '94.26.83.182']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1105",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--584ee09a-d219-5d3b-baa6-71e85c674244",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d2120fa1-8b59-5595-9af3-f5955d4b17c3",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a5f5114c-6b89-5d28-a1b3-d01694828904",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "ipv4: 51.79.84.18",
+      "description": "edge1.framextv.app non-Cloudflare OVH edge IP (Certspotter CT) [source=threat_intel_enrichment, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '51.79.84.18']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "threat_intel_enrichment",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--aebea434-3b4a-5d7a-ae07-ff15556cc41a",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a5f5114c-6b89-5d28-a1b3-d01694828904",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c3c36a72-2f56-55d3-91d9-f0633b11aeae",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "ipv4: 57.129.186.224",
+      "description": "edge2.framextv.app non-Cloudflare OVH edge IP (AS16276, Certspotter CT) [source=threat_intel_enrichment, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '57.129.186.224']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 60,
+      "labels": [
+        "threat_intel_enrichment",
+        "confidence:medium",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1e3b6f75-1eee-59ca-918b-47291365e952",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c3c36a72-2f56-55d3-91d9-f0633b11aeae",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bc3bd291-e8b4-5894-8a71-63dfa36223d8",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "url: http://94.26.83.182/58?h2p4ME",
+      "description": "Stage-1a tak.txt download URL (fetched via decimal IP 1578783670) [source=observed, mitre=T1105]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://94.26.83.182/58?h2p4ME']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1105",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ad96ee66-7e2f-5229-a0cc-dac088f956eb",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--bc3bd291-e8b4-5894-8a71-63dfa36223d8",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--29f528f6-277b-5190-85c0-0bcd46de1f17",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "url: http://94.26.83.182/59?h2p4ME",
+      "description": "Stage-1b J68.ps1 download URL (fetched via decimal IP 1578783670) [source=observed, mitre=T1105]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://94.26.83.182/59?h2p4ME']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1105",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a4d23831-4ac7-553b-b624-6cb046a85b7b",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--29f528f6-277b-5190-85c0-0bcd46de1f17",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--30f5b74b-ca24-5aba-879c-846966c3baf9",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "url: http://94.26.83.182/yrjrs/trjtr.bba",
+      "description": "Stage-3 encrypted shellcode download URL [source=observed, mitre=T1105]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://94.26.83.182/yrjrs/trjtr.bba']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1105",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3dc02ffc-c1e1-51bf-b446-e18d98fab048",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--30f5b74b-ca24-5aba-879c-846966c3baf9",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0de8aabc-07dd-53d7-a147-857efa03b96c",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "url: https://goldeneggnovato.com/nfront.php",
+      "description": "Stage-6 LegionLoader primary C2 check-in endpoint [source=observed, mitre=T1071.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://goldeneggnovato.com/nfront.php']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1071.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--27dcd64b-bc45-57d2-a10c-f6167e0b5892",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0de8aabc-07dd-53d7-a147-857efa03b96c",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a518e9b4-1ae2-54b1-ac6f-8b55f6adbfbc",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "url: https://goldeneggnovato.com/nback.php",
+      "description": "Stage-6 LegionLoader secondary C2 callback/exfil endpoint (decrypted config) [source=observed, mitre=T1071.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://goldeneggnovato.com/nback.php']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1071.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f736f41e-48ac-59be-bf93-91db2cd30acb",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a518e9b4-1ae2-54b1-ac6f-8b55f6adbfbc",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e709ccd1-bd2d-5351-9558-06324b550c26",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "url: https://8v1mow.otakumediaconsult.bond/?nIShKtsfcU63S",
+      "description": "ClickFix fake Cloudflare landing page URL [source=observed, mitre=T1204.004]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://8v1mow.otakumediaconsult.bond/?nIShKtsfcU63S']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1204.004",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9135c832-5da9-597d-9681-d5d23fb64a98",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e709ccd1-bd2d-5351-9558-06324b550c26",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--37ca8c69-b6f7-5af5-be5a-ac44f8eebb93",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "url: https://mangatrafficpro.pics/indexindouble.php?subid=dcj5qrl0mq3",
+      "description": "ClickFix JS XOR TDS URL [source=observed, mitre=T1189]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://mangatrafficpro.pics/indexindouble.php?subid=dcj5qrl0mq3c73eccj30&source={source}&flow_id=44']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1189",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--66fa5673-81c9-52d1-a349-3b5366d421e7",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--37ca8c69-b6f7-5af5-be5a-ac44f8eebb93",
+      "target_ref": "campaign--b3634c02-7234-5c1c-9a82-51dd7ad16724"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ec252d97-4821-59e1-ab4f-7e4becae9639",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH",
+      "description": "Hardcoded Stage-6 LegionLoader WinHTTP User-Agent [source=observed, mitre=T1071.001]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36 Vivaldi/5.3.2679.68']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1071.001",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0a3471c5-8e30-5022-b41f-dc44ffa63994",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--ec252d97-4821-59e1-ab4f-7e4becae9639",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9cbabb2c-a774-51fc-b000-cf9e9c269ec8",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "filename: Svie24xHm5.png",
+      "description": "Stage-6 decrypted config masqueraded filename [source=observed, mitre=T1036.005]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:name = 'Svie24xHm5.png']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1036.005",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a35c18c9-83f7-529c-9940-e0a2a0b89159",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9cbabb2c-a774-51fc-b000-cf9e9c269ec8",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0ca9aa6a-78cd-5907-982d-d0fa7b2f3a80",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "name": "filename: jaw9Bytr4W.png",
+      "description": "Stage-6 decrypted config masqueraded filename [source=observed, mitre=T1036.005]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:name = 'jaw9Bytr4W.png']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-19T10:33:02.000Z",
+      "confidence": 85,
+      "labels": [
+        "observed",
+        "confidence:high",
+        "mitre:T1036.005",
+        "clickfix",
+        "legionloader"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2d75a11e-2d30-5c48-8a70-417df797c384",
+      "created_by_ref": "identity--0d5da0ed-bbd6-567c-a820-51c1f419f4b0",
+      "created": "2026-12-19T11:45:00.000Z",
+      "modified": "2026-12-19T11:45:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0ca9aa6a-78cd-5907-982d-d0fa7b2f3a80",
+      "target_ref": "malware--d764aa61-a6dd-5df7-9724-a1a1d3fae6ed"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+---
+import { certifications } from '../data/certifications';
+import { profile } from '../data/profile';
+---
+
+<section class="section certs-section" id="certs">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="kicker">Credentials · {certifications.filter((c) => c.status === 'held').length} held</p>
+      <h2>Verified certifications</h2>
+      <p class="lede">
+        Formal foundations across SOC operations, Python automation, and Go tooling — paired
+        with reproducible writeups and open artifacts in the case archive.
+      </p>
+    </header>
+
+    <ul class="cert-grid reveal" role="list">
+      {certifications.map((c) => (
+        <li class={`cert ${c.status === 'in-progress' ? 'cert--progress' : ''}`}>
+          <span class="cert__code">{c.code}</span>
+          <span class="cert__issuer">{c.issuer}</span>
+          <p class="cert__focus">{c.focus}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="certs-foot reveal">
+      <p class="meta-label" style="margin:0">
+        Certificate IDs available upon request via <a href={`mailto:${profile.email}?subject=Credential%20Verification`}>{profile.email}</a>
+      </p>
+      <a class="btn" href={`${import.meta.env.BASE_URL}cases/`}>Browse Case Archive →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .certs-section {
+    background: var(--surface);
+  }
+
+  .section-head {
+    margin-bottom: 36px;
+  }
+
+  .cert-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0 0 28px;
+    padding: 0;
+  }
+
+  .cert {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: clamp(16px, 2.5vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+
+  .cert--progress {
+    border-style: dashed;
+  }
+
+  .cert__code {
+    font-family: var(--serif);
+    font-size: 24px;
+    color: var(--ink);
+  }
+
+  .cert__issuer {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .cert__focus {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .certs-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+  }
+
+  @media (max-width: 760px) {
+    .cert-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
